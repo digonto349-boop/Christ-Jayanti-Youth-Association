@@ -102,10 +102,10 @@
         </div>
 
         <div class="menu-wrapper hide-on-print">
-            <button class="menu-btn active" onclick="switchSection('members')">সদস্য তালিকা</button>
-            <button class="menu-btn" onclick="switchSection('pres-sec-fund')">সভাপতি/সেক্রেটারি তহবিল</button>
-            <button class="menu-btn" onclick="switchSection('comm-fund')">কমিটি তহবিল</button>
-            <button class="menu-btn" onclick="switchSection('sub-status')">চাঁদার অবস্থা</button>
+            <button class="menu-btn active" onclick="switchSection('members', this)">সদস্য তালিকা</button>
+            <button class="menu-btn" onclick="switchSection('pres-sec-fund', this)">সভাপতি/সেক্রেটারি তহবিল</button>
+            <button class="menu-btn" onclick="switchSection('comm-fund', this)">কমিটি তহবিল</button>
+            <button class="menu-btn" onclick="switchSection('sub-status', this)">চাঁদার অবস্থা</button>
         </div>
 
         <!-- Section 1: Members List -->
@@ -252,9 +252,8 @@
 
     <!-- Script Section -->
     <script>
-        // Supabase Configuration
-        const SUPABASE_URL = 'YOUR_SUPABASE_URL_HERE';
-        const SUPABASE_PUBLISHABLE_KEY = 'YOUR_SUPABASE_ANON_KEY_HERE';
+        const SUPABASE_URL = 'https://qpftwcevgrqxpzudelyy.supabase.co';
+        const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_MO-v1PRyeAWWkKbsn4NCbA_vXMdAF2o';
         const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
         let currentUser = null;
@@ -334,12 +333,12 @@
         }
 
         // Navigation
-        function switchSection(sectionId) {
+        function switchSection(sectionId, btnEl) {
             document.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
             document.getElementById('section-' + sectionId).classList.remove('hidden');
 
             document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
-            event.currentTarget.classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
 
             if (sectionId === 'pres-sec-fund') fetchFunds('ps_fund');
             if (sectionId === 'comm-fund') fetchFunds('comm_fund');
