@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>খ্রিষ্ট জয়ন্তী যুব সংঘ</title>
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --primary: #1e3a8a;
@@ -14,77 +16,17 @@
             --danger: #dc2626;
             --success: #16a34a;
         }
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 15px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
-        }
-        .container {
-            background: var(--card);
-            width: 100%;
-            max-width: 800px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-            padding: 25px;
-            margin-top: 10px;
-        }
-        .auth-box {
-            max-width: 420px;
-            text-align: center;
-            margin-top: 40px;
-        }
-        .logo {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--primary);
-            margin-bottom: 10px;
-        }
-        h2, h3, h4 {
-            color: var(--primary);
-            margin-top: 0;
-        }
-        .input-group {
-            margin-bottom: 15px;
-            text-align: left;
-        }
-        .input-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 5px;
-            font-size: 14px;
-        }
-        .input-group input, .input-group select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-        .btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 6px;
-            font-size: 15px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-        .btn:hover {
-            background: var(--secondary);
-        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); margin: 0; padding: 15px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+        .container { background: var(--card); width: 100%; max-width: 800px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); padding: 25px; margin-top: 10px; }
+        .auth-box { max-width: 420px; text-align: center; margin-top: 40px; }
+        .logo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); margin-bottom: 10px; }
+        h2, h3, h4 { color: var(--primary); margin-top: 0; }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; }
+        .input-group input, .input-group select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; }
+        .btn { background: var(--primary); color: white; border: none; padding: 10px 16px; border-radius: 6px; font-size: 15px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        .btn:hover { background: var(--secondary); }
         .btn-full { width: 100%; }
         .btn-success { background: var(--success); }
         .btn-success:hover { background: #15803d; }
@@ -93,170 +35,34 @@
         .btn-sm { padding: 6px 12px; font-size: 13px; }
         .hidden { display: none !important; }
 
-        /* হেডার ও থ্রি-ডট মেনু */
-        .top-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-            position: relative;
-        }
-        .brand-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .brand-info img {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 2px solid var(--primary);
-        }
-        .admin-badge {
-            background: #dbeafe;
-            color: var(--primary);
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .menu-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .three-dot-btn {
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 22px;
-            font-weight: bold;
-            width: 42px;
-            height: 42px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-        }
+        .top-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px; position: relative; }
+        .brand-info { display: flex; align-items: center; gap: 12px; }
+        .brand-info img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--primary); }
+        .admin-badge { background: #dbeafe; color: var(--primary); padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .menu-wrapper { position: relative; display: flex; align-items: center; gap: 10px; }
+        .three-dot-btn { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 22px; font-weight: bold; width: 42px; height: 42px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--primary); }
         .three-dot-btn:hover { background: #e2e8f0; }
-        .dropdown-menu {
-            position: absolute;
-            right: 0;
-            top: 50px;
-            background: white;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            width: 240px;
-            z-index: 1000;
-            overflow: hidden;
-        }
-        .dropdown-menu button {
-            width: 100%;
-            text-align: left;
-            background: none;
-            border: none;
-            padding: 12px 16px;
-            font-size: 15px;
-            color: var(--text);
-            cursor: pointer;
-            border-bottom: 1px solid #f1f5f9;
-            font-weight: 500;
-        }
-        .dropdown-menu button:hover, .dropdown-menu button.active-tab {
-            background: #eff6ff;
-            color: var(--primary);
-            font-weight: 700;
-        }
+        .dropdown-menu { position: absolute; right: 0; top: 50px; background: white; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); width: 240px; z-index: 1000; overflow: hidden; }
+        .dropdown-menu button { width: 100%; text-align: left; background: none; border: none; padding: 12px 16px; font-size: 15px; color: var(--text); cursor: pointer; border-bottom: 1px solid #f1f5f9; font-weight: 500; }
+        .dropdown-menu button:hover, .dropdown-menu button.active-tab { background: #eff6ff; color: var(--primary); font-weight: 700; }
 
-        /* সবসময় দৃশ্যমান জরুরি নোটিশ */
-        .notice-banner {
-            background: #fef3c7;
-            border-left: 5px solid #f59e0b;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        .notice-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
-        }
+        .notice-banner { background: #fef3c7; border-left: 5px solid #f59e0b; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .notice-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
         .notice-header h4 { margin: 0; color: #92400e; }
         .notice-banner p { margin: 0; color: #78350f; font-size: 14.5px; line-height: 1.5; }
 
-        /* অ্যাডমিন ফর্ম বক্স */
-        .admin-form-box {
-            background: #f8fafc;
-            border: 1px dashed #94a3b8;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        .inline-inputs {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .inline-inputs input {
-            flex: 1;
-            min-width: 140px;
-            padding: 8px 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-        }
+        .admin-form-box { background: #f8fafc; border: 1px dashed #94a3b8; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .inline-inputs { display: flex; gap: 10px; flex-wrap: wrap; }
+        .inline-inputs input { flex: 1; min-width: 140px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
 
-        /* টেবিল ডিজাইন */
         .table-responsive { overflow-x: auto; }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-        th, td {
-            border-bottom: 1px solid #e2e8f0;
-            padding: 12px 10px;
-            text-align: left;
-            font-size: 14.5px;
-        }
-        th {
-            background: var(--primary);
-            color: white;
-        }
-        .total-bar {
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
-            padding: 12px 15px;
-            border-radius: 8px;
-            font-size: 17px;
-            font-weight: bold;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 15px;
-        }
-        .coming-soon-box {
-            text-align: center;
-            padding: 40px 20px;
-            background: #f8fafc;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
-        }
-        .toggle-link {
-            display: block;
-            margin-top: 15px;
-            color: var(--secondary);
-            cursor: pointer;
-            font-size: 14px;
-        }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border-bottom: 1px solid #e2e8f0; padding: 12px 10px; text-align: left; font-size: 14.5px; }
+        th { background: var(--primary); color: white; }
+        .total-bar { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 12px 15px; border-radius: 8px; font-size: 17px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+        .coming-soon-box { text-align: center; padding: 40px 20px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; }
+        .toggle-link { display: block; margin-top: 15px; color: var(--secondary); cursor: pointer; font-size: 14px; }
 
-        /* PDF প্রিন্ট করার সময় অপ্রয়োজনীয় বাটন লুকানোর নিয়ম */
         @media print {
             body { background: white; padding: 0; }
             .container { box-shadow: none; max-width: 100%; padding: 0; }
@@ -303,13 +109,11 @@
     <!-- মূল ড্যাশবোর্ড -->
     <div class="container hidden" id="dashboard">
         
-        <!-- PDF ডাউনলোডের জন্য শিরোনাম -->
         <div class="print-header">
             <h2>খ্রিষ্ট জয়ন্তী যুব সংঘ</h2>
             <p id="print-subtitle">হিসাব বিবরণী</p>
         </div>
 
-        <!-- টপ হেডার ও থ্রি-ডট মেনু -->
         <div class="top-header">
             <div class="brand-info">
                 <img src="logo.png" alt="লোগো" onerror="this.style.display='none'">
@@ -337,7 +141,7 @@
                 <h4>📢 জরুরি নোটিশ</h4>
                 <button class="btn btn-sm admin-only hidden no-print" onclick="editNotice()">✏️ নোটিশ পরিবর্তন</button>
             </div>
-            <p id="notice-content"></p>
+            <p id="notice-content">আগামী শুক্রবার বিকেল ৪টায় সংঘের কার্যালয়ে মাসিক সাধারণ সভা অনুষ্ঠিত হবে। সকল সদস্যকে উপস্থিত থাকার অনুরোধ করা হলো।</p>
         </div>
 
         <!-- সেকশন ১: সদস্যদের নামের তালিকা -->
@@ -378,16 +182,6 @@
         <div id="sec-pres-sec-fund" class="content-section hidden">
             <h3>সভাপতি ও সম্পাদক ফান্ড</h3>
 
-            <!-- অ্যাডমিন ফান্ড এন্ট্রি ফর্ম -->
-            <div class="admin-form-box admin-only hidden">
-                <h4 style="margin-bottom:10px; font-size:14px;">+ ফান্ডে টাকা যোগ করুন</h4>
-                <div class="inline-inputs">
-                    <input type="text" id="ps-donor-name" placeholder="দাতার নাম (যেমন: দীপ দাস)">
-                    <input type="number" id="ps-amount" placeholder="টাকার পরিমাণ (যেমন: 500)">
-                    <button class="btn btn-success" onclick="addFund('ps')">জমা করুন</button>
-                </div>
-            </div>
-
             <div class="table-responsive">
                 <table>
                     <thead>
@@ -396,16 +190,22 @@
                             <th>নাম</th>
                             <th>তারিখ</th>
                             <th>টাকার পরিমাণ</th>
-                            <th class="admin-only hidden no-print">মুছুন</th>
                         </tr>
                     </thead>
-                    <tbody id="ps-fund-body"></tbody>
+                    <tbody id="ps-fund-body">
+                        <tr>
+                            <td>১</td>
+                            <td>দীপ দাস</td>
+                            <td>১১/১২/২০২৬</td>
+                            <td>৳ ৫০০০</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
 
             <div class="total-bar">
                 <span>মোট জমা ফান্ড:</span>
-                <span>৳ <span id="ps-total">0</span></span>
+                <span>৳ <span id="ps-total">৫০০০</span></span>
             </div>
             <div style="text-align:right; margin-top:15px;" class="no-print">
                 <button class="btn" onclick="downloadPDF('সভাপতি ও সম্পাদক ফান্ড')">📄 PDF ডাউনলোড করুন</button>
@@ -416,16 +216,6 @@
         <div id="sec-committee-fund" class="content-section hidden">
             <h3>কমিটিয়াল ফান্ড</h3>
 
-            <!-- অ্যাডমিন ফান্ড এন্ট্রি ফর্ম -->
-            <div class="admin-form-box admin-only hidden">
-                <h4 style="margin-bottom:10px; font-size:14px;">+ কমিটিয়াল ফান্ডে টাকা যোগ করুন</h4>
-                <div class="inline-inputs">
-                    <input type="text" id="cm-donor-name" placeholder="দাতার নাম (যেমন: প্রিন্স)">
-                    <input type="number" id="cm-amount" placeholder="টাকার পরিমাণ (যেমন: 1000)">
-                    <button class="btn btn-success" onclick="addFund('cm')">জমা করুন</button>
-                </div>
-            </div>
-
             <div class="table-responsive">
                 <table>
                     <thead>
@@ -434,16 +224,22 @@
                             <th>নাম</th>
                             <th>তারিখ</th>
                             <th>টাকার পরিমাণ</th>
-                            <th class="admin-only hidden no-print">মুছুন</th>
                         </tr>
                     </thead>
-                    <tbody id="cm-fund-body"></tbody>
+                    <tbody id="cm-fund-body">
+                        <tr>
+                            <td>১</td>
+                            <td>প্রিন্স</td>
+                            <td>১১/১২/২০২৬</td>
+                            <td>৳ ৩০০০</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
 
             <div class="total-bar">
                 <span>মোট কমিটিয়াল ফান্ড:</span>
-                <span>৳ <span id="cm-total">0</span></span>
+                <span>৳ <span id="cm-total">৩০০০</span></span>
             </div>
             <div style="text-align:right; margin-top:15px;" class="no-print">
                 <button class="btn" onclick="downloadPDF('কমিটিয়াল ফান্ড')">📄 PDF ডাউনলোড করুন</button>
@@ -455,46 +251,28 @@
             <h3>সভ্য চাঁদা জমা</h3>
             <div class="coming-soon-box">
                 <h2 style="color: #f59e0b; margin-bottom: 10px;">⏳ কাজ চলমান রয়েছে</h2>
-                <p style="font-size: 16px; color: #475569;">কয়েকদিনের মধ্যেই এই অপশনটি ওয়েবসাইটে যুক্ত করা হবে। আমাদের সাথে থাকার জন্য ধন্যবাদ।</p>
+                <p style="font-size: 16px; color: #475569;">কয়েকদিনের মধ্যেই এই অপশনটি ওয়েবসাইটে যুক্ত করা হবে। আমাদের সাথে থাকার জন্য ধন্যবাদ.</p>
             </div>
         </div>
 
     </div>
 
     <script>
-        // ==========================================
-        // এখানে ৩ জন অ্যাডমিনের মোবাইল নম্বর সেট করুন
-        // এই ৩টি নম্বর দিয়ে লগইন করলে এডিট করার সব অপশন দেখাবে
-        // ==========================================
-        const ADMIN_PHONES = [
-            "01754703852", // অ্যাডমিন ১ (যেমন: দীপ দাস এর নম্বর দিন)
-            "01581934914", // অ্যাডমিন ২ (যেমন: প্রিন্স এর নম্বর দিন)
-            "01700000003"  // অ্যাডমিন ৩ (যেমন: জয়া এর নম্বর দিন)
-        ];
+        // আপনার সুপাবেজ প্রজেক্ট কনফিগারেশন - এখানে আসল ইউআরএল এবং পাবলিক কী বসান
+        const SUPABASE_URL = "আপনার_সুপাবেজ_প্রজেক্ট_ইউআরএল_এখানে_দিন";
+        const SUPABASE_PUBLISHABLE_KEY = "আপনার_সুপাবেজ_পাবলিক_কী_এখানে_দিন";
 
+        let supabase;
+        try {
+            supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        } catch (err) {
+            console.error("Supabase init error:", err);
+        }
+
+        // ৩ জন অ্যাডমিনের মোবাইল নম্বর
+        const ADMIN_PHONES = ["01700000001", "01700000002", "01700000003"];
         let isAdmin = false;
 
-        // ডিফল্ট ডেটা লোড করা
-        let noticeText = localStorage.getItem('kj_notice') || "আগামী শুক্রবার বিকেল ৪টায় সংঘের কার্যালয়ে মাসিক সাধারণ সভা অনুষ্ঠিত হবে। সকল সদস্যকে উপস্থিত থাকার অনুরোধ করা হলো।";
-        
-        let membersData = JSON.parse(localStorage.getItem('kj_members')) || [
-            { name: "দীপ দাস", role: "সভাপতি", phone: "01700000001" },
-            { name: "প্রিন্স", role: "সাধারণ সম্পাদক", phone: "01700000002" },
-            { name: "জয়া", role: "কোষাধ্যক্ষ", phone: "01700000003" }
-        ];
-
-        let psFundData = JSON.parse(localStorage.getItem('kj_ps_fund')) || [
-            { name: "দীপ দাস", date: "১১/১২/২০২৬", amount: 500 },
-            { name: "প্রিন্স", date: "১১/১২/২০২৬", amount: 1000 },
-            { name: "জয়া", date: "১১/১২/২০২৬", amount: 10000 }
-        ];
-
-        let cmFundData = JSON.parse(localStorage.getItem('kj_cm_fund')) || [
-            { name: "দীপ দাস", date: "১১/১২/২০২৬", amount: 1000 },
-            { name: "প্রিন্স", date: "১১/১২/২০২৬", amount: 1500 }
-        ];
-
-        // লগইন ও রেজিস্ট্রেশন ফর্ম টগল
         function toggleAuth(type) {
             document.getElementById('login-form').classList.toggle('hidden', type === 'register');
             document.getElementById('register-form').classList.toggle('hidden', type === 'login');
@@ -514,7 +292,6 @@
             const name = document.getElementById('login-name').value.trim();
             const phone = document.getElementById('login-phone').value.trim();
             
-            // অ্যাডমিন চেক করা
             isAdmin = ADMIN_PHONES.includes(phone);
 
             document.getElementById('auth-box').classList.add('hidden');
@@ -529,50 +306,71 @@
                 document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
             }
 
-            renderAll();
+            fetchMembersFromSupabase();
         });
 
-        function logout() {
-            location.reload();
-        }
+        function logout() { location.reload(); }
 
-        // থ্রি-ডট মেনু খোলা ও বন্ধ করা
-        function toggleDropdown() {
-            document.getElementById('nav-dropdown').classList.toggle('hidden');
-        }
+        function toggleDropdown() { document.getElementById('nav-dropdown').classList.toggle('hidden'); }
 
-        // বাইরে ক্লিক করলে মেনু বন্ধ হবে
         window.onclick = function(event) {
             if (!event.target.matches('.three-dot-btn')) {
                 const dropdown = document.getElementById('nav-dropdown');
-                if (dropdown && !dropdown.classList.contains('hidden')) {
-                    dropdown.classList.add('hidden');
-                }
+                if (dropdown && !dropdown.classList.contains('hidden')) dropdown.classList.add('hidden');
             }
         }
 
-        // সেকশন পরিবর্তন করা
         function switchSection(sectionId) {
             document.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
             document.getElementById('sec-' + sectionId).classList.remove('hidden');
-
             document.querySelectorAll('.dropdown-menu button').forEach(btn => btn.classList.remove('active-tab'));
             const activeTab = document.getElementById('tab-' + sectionId);
             if (activeTab) activeTab.classList.add('active-tab');
         }
 
-        // নোটিশ এডিট করা
         function editNotice() {
-            const updated = prompt("নতুন জরুরি নোটিশ লিখুন:", noticeText);
+            const updated = prompt("নতুন জরুরি নোটিশ লিখুন:", document.getElementById('notice-content').innerText);
             if (updated !== null && updated.trim() !== "") {
-                noticeText = updated.trim();
-                localStorage.setItem('kj_notice', noticeText);
-                renderAll();
+                document.getElementById('notice-content').innerText = updated.trim();
             }
         }
 
-        // সদস্য যোগ ও পদবী পরিবর্তন
-        function addMember() {
+        // সুপাবেজ থেকে সদস্য তালিকা আনা
+        async function fetchMembersFromSupabase() {
+            if (!supabase) return;
+            try {
+                const { data, error } = await supabase.from('members').select('*').order('id', { ascending: true });
+                if (data) {
+                    renderMembers(data);
+                }
+            } catch (err) {
+                console.error("Error fetching from Supabase:", err);
+            }
+        }
+
+        // সদস্যদের স্ক্রিনে প্রদর্শন
+        function renderMembers(members) {
+            const mBody = document.getElementById('members-table-body');
+            mBody.innerHTML = "";
+            members.forEach((m, i) => {
+                mBody.innerHTML += `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td><strong>${m.name || m['নাম'] || ''}</strong></td>
+                        <td>${m.role || m['পদবী'] || ''}</td>
+                        <td>${m.phone || m['ফোন নম্বর'] || ''}</td>
+                        <td class="${isAdmin ? '' : 'hidden'} no-print">
+                            <button class="btn btn-danger" onclick="deleteMemberFromSupabase('${m.id}')">মুছুন</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            document.getElementById('member-count').innerText = members.length;
+        }
+
+        // নতুন সদস্য সুপাবেজে যোগ করা
+        async function addMember() {
+            if (!supabase) return;
             const name = document.getElementById('new-member-name').value.trim();
             const role = document.getElementById('new-member-role').value.trim() || "সদস্য";
             const phone = document.getElementById('new-member-phone').value.trim();
@@ -581,146 +379,52 @@
                 alert("দয়া করে নাম এবং মোবাইল নম্বর লিখুন।");
                 return;
             }
-            membersData.push({ name, role, phone });
-            localStorage.setItem('kj_members', JSON.stringify(membersData));
-            
-            document.getElementById('new-member-name').value = "";
-            document.getElementById('new-member-role').value = "";
-            document.getElementById('new-member-phone').value = "";
-            renderAll();
-        }
 
-        function editMemberRole(index) {
-            const newRole = prompt(membersData[index].name + "-এর নতুন পদবী লিখুন:", membersData[index].role);
-            if (newRole !== null && newRole.trim() !== "") {
-                membersData[index].role = newRole.trim();
-                localStorage.setItem('kj_members', JSON.stringify(membersData));
-                renderAll();
-            }
-        }
-
-        function deleteMember(index) {
-            if (confirm("আপনি কি এই সদস্যকে তালিকা থেকে মুছে ফেলতে চান?")) {
-                membersData.splice(index, 1);
-                localStorage.setItem('kj_members', JSON.stringify(membersData));
-                renderAll();
-            }
-        }
-
-        // ফান্ডে টাকা যোগ ও মুছে ফেলা
-        function addFund(type) {
-            const nameInput = document.getElementById(type === 'ps' ? 'ps-donor-name' : 'cm-donor-name');
-            const amountInput = document.getElementById(type === 'ps' ? 'ps-amount' : 'cm-amount');
-            
-            const name = nameInput.value.trim();
-            const amount = parseFloat(amountInput.value);
-
-            if (!name || isNaN(amount) || amount <= 0) {
-                alert("দয়া করে সঠিক নাম ও টাকার পরিমাণ লিখুন।");
-                return;
-            }
-
-            const today = new Date().toLocaleDateString('bn-BD');
-            const entry = { name, date: today, amount };
-
-            if (type === 'ps') {
-                psFundData.push(entry);
-                localStorage.setItem('kj_ps_fund', JSON.stringify(psFundData));
-            } else {
-                cmFundData.push(entry);
-                localStorage.setItem('kj_cm_fund', JSON.stringify(cmFundData));
-            }
-
-            nameInput.value = "";
-            amountInput.value = "";
-            renderAll();
-        }
-
-        function deleteFund(type, index) {
-            if (confirm("এই হিসাবটি মুছে ফেলতে চান?")) {
-                if (type === 'ps') {
-                    psFundData.splice(index, 1);
-                    localStorage.setItem('kj_ps_fund', JSON.stringify(psFundData));
+            try {
+                const { error } = await supabase.from('members').insert([{ 'name': name, 'role': role, 'phone': phone }]);
+                if (error) {
+                    alert("ডাটাবেজে যুক্ত করতে সমস্যা হয়েছে: " + error.message);
                 } else {
-                    cmFundData.splice(index, 1);
-                    localStorage.setItem('kj_cm_fund', JSON.stringify(cmFundData));
+                    document.getElementById('new-member-name').value = "";
+                    document.getElementById('new-member-role').value = "";
+                    document.getElementById('new-member-phone').value = "";
+                    fetchMembersFromSupabase();
                 }
-                renderAll();
+            } catch (err) {
+                console.error("Error inserting:", err);
             }
         }
 
-        // সব ডেটা স্ক্রিনে দেখানো
-        function renderAll() {
-            document.getElementById('notice-content').innerText = noticeText;
-
-            // সদস্য তালিকা রেন্ডার
-            const mBody = document.getElementById('members-table-body');
-            mBody.innerHTML = "";
-            membersData.forEach((m, i) => {
-                mBody.innerHTML += `
-                    <tr>
-                        <td>${i + 1}</td>
-                        <td><strong>${m.name}</strong></td>
-                        <td>${m.role} ${isAdmin ? `<button class="btn btn-sm no-print" style="margin-left:5px; padding:2px 6px; font-size:11px;" onclick="editMemberRole(${i})">পদবী বদলান</button>` : ''}</td>
-                        <td>${m.phone}</td>
-                        <td class="${isAdmin ? '' : 'hidden'} no-print"><button class="btn btn-danger" onclick="deleteMember(${i})">মুছুন</button></td>
-                    </tr>
-                `;
-            });
-            document.getElementById('member-count').innerText = membersData.length;
-
-            // সভাপতি-সম্পাদক ফান্ড রেন্ডার
-            const psBody = document.getElementById('ps-fund-body');
-            psBody.innerHTML = "";
-            let psTotal = 0;
-            psFundData.forEach((item, i) => {
-                psTotal += item.amount;
-                psBody.innerHTML += `
-                    <tr>
-                        <td>${i + 1}</td>
-                        <td>${item.name}</td>
-                        <td>${item.date}</td>
-                        <td>৳ ${item.amount}</td>
-                        <td class="${isAdmin ? '' : 'hidden'} no-print"><button class="btn btn-danger" onclick="deleteFund('ps', ${i})">মুছুন</button></td>
-                    </tr>
-                `;
-            });
-            document.getElementById('ps-total').innerText = psTotal;
-
-            // কমিটিয়াল ফান্ড রেন্ডার
-            const cmBody = document.getElementById('cm-fund-body');
-            cmBody.innerHTML = "";
-            let cmTotal = 0;
-            cmFundData.forEach((item, i) => {
-                cmTotal += item.amount;
-                cmBody.innerHTML += `
-                    <tr>
-                        <td>${i + 1}</td>
-                        <td>${item.name}</td>
-                        <td>${item.date}</td>
-                        <td>৳ ${item.amount}</td>
-                        <td class="${isAdmin ? '' : 'hidden'} no-print"><button class="btn btn-danger" onclick="deleteFund('cm', ${i})">মুছুন</button></td>
-                    </tr>
-                `;
-            });
-            document.getElementById('cm-total').innerText = cmTotal;
+        // সুপাবেজ থেকে সদস্য মোছা
+        async function deleteMemberFromSupabase(id) {
+            if (!supabase) return;
+            if (confirm("আপনি কি এই সদস্যকে তালিকা থেকে মুছে ফেলতে চান?")) {
+                try {
+                    const { error } = await supabase.from('members').delete().eq('id', id);
+                    if (error) {
+                        alert("মুছে ফেলতে সমস্যা হয়েছে: " + error.message);
+                    } else {
+                        fetchMembersFromSupabase();
+                    }
+                } catch (err) {
+                    console.error("Error deleting:", err);
+                }
+            }
         }
 
-        // PDF ডাউনলোড ফাংশন
+        // রিয়েল-টাইম আপডেট লিসেনার
+        if (supabase) {
+            supabase.channel('members-realtime')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'members' }, () => {
+                    fetchMembersFromSupabase();
+                })
+                .subscribe();
+        }
+
         function downloadPDF(title) {
             document.getElementById('print-subtitle').innerText = title + " - হিসাব বিবরণী";
             window.print();
         }
     </script>
-	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = "https://ftjfwcewppgjzupqdatn.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MO-v1PRyeAWWkKbsn4NCbA_vXMdAF2o";
-
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-  );
-</script>
 </body>
 </html>
