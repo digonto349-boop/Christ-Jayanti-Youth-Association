@@ -5,39 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>খ্রিষ্ট জয়ন্তী যুব সংঘ</title>
     <style>
-        body {
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --danger: #dc2626;
+            --success: #16a34a;
+        }
+        * {
+            box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
             margin: 0;
-            padding: 20px;
+            padding: 15px;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             min-height: 100vh;
         }
-        .box {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        .container {
+            background: var(--card);
             width: 100%;
-            max-width: 450px;
-            text-align: center;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            margin-top: 10px;
         }
-        .dashboard-box {
-            max-width: 750px;
-            text-align: left;
+        .auth-box {
+            max-width: 420px;
+            text-align: center;
+            margin-top: 40px;
         }
         .logo {
             width: 80px;
             height: 80px;
-            object-fit: cover;
             border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
             margin-bottom: 10px;
-            border: 2px solid #2c3e50;
         }
-        h2, h3 {
-            color: #2c3e50;
+        h2, h3, h4 {
+            color: var(--primary);
             margin-top: 0;
         }
         .input-group {
@@ -46,145 +60,217 @@
         }
         .input-group label {
             display: block;
+            font-weight: 600;
             margin-bottom: 5px;
-            font-weight: bold;
-            color: #333;
+            font-size: 14px;
         }
-        .input-group input {
+        .input-group input, .input-group select {
             width: 100%;
             padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
         }
         .btn {
-            width: 100%;
-            padding: 10px;
-            background-color: #2c3e50;
+            background: var(--primary);
             color: white;
             border: none;
-            border-radius: 5px;
-            font-size: 16px;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 15px;
             cursor: pointer;
-            margin-top: 10px;
+            font-weight: 600;
+            transition: 0.2s;
         }
         .btn:hover {
-            background-color: #1a252f;
+            background: var(--secondary);
         }
-        .logout-btn {
-            background-color: #d9534f;
-            width: auto;
-            padding: 8px 18px;
-            font-size: 14px;
-        }
-        .logout-btn:hover {
-            background-color: #c9302c;
-        }
-        .toggle-link {
-            display: block;
-            margin-top: 15px;
-            color: #007bff;
-            text-decoration: none;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        .hidden {
-            display: none;
-        }
+        .btn-full { width: 100%; }
+        .btn-success { background: var(--success); }
+        .btn-success:hover { background: #15803d; }
+        .btn-danger { background: var(--danger); padding: 5px 10px; font-size: 13px; }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-sm { padding: 6px 12px; font-size: 13px; }
+        .hidden { display: none !important; }
 
-        /* ড্যাশবোর্ডের কার্ড ও সেকশন ডিজাইন */
-        .header-bar {
+        /* হেডার ও থ্রি-ডট মেনু */
+        .top-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #eee;
+            border-bottom: 2px solid #e2e8f0;
             padding-bottom: 15px;
             margin-bottom: 20px;
+            position: relative;
         }
-        .header-left {
+        .brand-info {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
         }
-        .header-left img {
-            width: 55px;
-            height: 55px;
+        .brand-info img {
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
-            border: 2px solid #2c3e50;
+            border: 2px solid var(--primary);
         }
-        .notice-box {
-            background-color: #fff3cd;
-            border-left: 5px solid #ffc107;
-            padding: 15px;
-            border-radius: 5px;
-            margin-bottom: 20px;
+        .admin-badge {
+            background: #dbeafe;
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
         }
-        .notice-box h4 {
-            margin: 0 0 5px 0;
-            color: #856404;
+        .menu-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .notice-box p {
-            margin: 0;
-            color: #533f03;
-            font-size: 14px;
-        }
-        .fund-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-        .fund-card {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            padding: 15px;
+        .three-dot-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
             border-radius: 8px;
-            text-align: center;
-        }
-        .fund-card h4 {
-            margin: 0 0 8px 0;
-            color: #495057;
-            font-size: 15px;
-        }
-        .fund-amount {
             font-size: 22px;
             font-weight: bold;
-            color: #28a745;
+            width: 42px;
+            height: 42px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
         }
-        .member-section {
-            background: #ffffff;
-            border: 1px solid #dee2e6;
+        .three-dot-btn:hover { background: #e2e8f0; }
+        .dropdown-menu {
+            position: absolute;
+            right: 0;
+            top: 50px;
+            background: white;
+            border: 1px solid #cbd5e1;
             border-radius: 8px;
-            padding: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            width: 240px;
+            z-index: 1000;
+            overflow: hidden;
         }
+        .dropdown-menu button {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 12px 16px;
+            font-size: 15px;
+            color: var(--text);
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            font-weight: 500;
+        }
+        .dropdown-menu button:hover, .dropdown-menu button.active-tab {
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* সবসময় দৃশ্যমান জরুরি নোটিশ */
+        .notice-banner {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .notice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .notice-header h4 { margin: 0; color: #92400e; }
+        .notice-banner p { margin: 0; color: #78350f; font-size: 14.5px; line-height: 1.5; }
+
+        /* অ্যাডমিন ফর্ম বক্স */
+        .admin-form-box {
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .inline-inputs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .inline-inputs input {
+            flex: 1;
+            min-width: 140px;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        /* টেবিল ডিজাইন */
+        .table-responsive { overflow-x: auto; }
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 10px;
         }
         th, td {
-            border-bottom: 1px solid #ddd;
-            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 10px;
             text-align: left;
-            font-size: 14px;
+            font-size: 14.5px;
         }
         th {
-            background-color: #2c3e50;
+            background: var(--primary);
             color: white;
         }
-        @media (max-width: 600px) {
-            .fund-grid {
-                grid-template-columns: 1fr;
-            }
+        .total-bar {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
         }
+        .coming-soon-box {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .toggle-link {
+            display: block;
+            margin-top: 15px;
+            color: var(--secondary);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* PDF প্রিন্ট করার সময় অপ্রয়োজনীয় বাটন লুকানোর নিয়ম */
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; }
+            .no-print, .admin-form-box, .menu-wrapper, .notice-banner { display: none !important; }
+            .print-header { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+        }
+        .print-header { display: none; }
     </style>
 </head>
 <body>
 
-    <!-- লগইন ও নতুন অ্যাকাউন্ট সেকশন -->
-    <div class="box" id="auth-box">
-        <!-- লোগো: ফোল্ডারে logo.png নামে ছবি রাখলে এখানে দেখাবে -->
-        <img src="logo.png" alt="সংঘের লোগো" class="logo" onerror="this.style.display='none'">
+    <!-- লগইন ও রেজিস্ট্রেশন বক্স -->
+    <div class="container auth-box" id="auth-box">
+        <img src="logo.png" alt="লোগো" class="logo" onerror="this.style.display='none'">
         <h2>খ্রিষ্ট জয়ন্তী যুব সংঘ</h2>
         
         <form id="login-form">
@@ -193,11 +279,11 @@
                 <input type="text" id="login-name" placeholder="আপনার নাম লিখুন" required>
             </div>
             <div class="input-group">
-                <label>মোবাইল নম্বর (পাসওয়ার্ড)</label>
+                <label>মোবাইল নম্বর</label>
                 <input type="tel" id="login-phone" placeholder="01XXXXXXXXX" required>
             </div>
-            <button type="submit" class="btn">লগইন</button>
-            <a class="toggle-link" onclick="toggleForm('register')">নতুন অ্যাকাউন্ট খুলুন</a>
+            <button type="submit" class="btn btn-full">লগইন করুন</button>
+            <a class="toggle-link" onclick="toggleAuth('register')">নতুন অ্যাকাউন্ট তৈরি করুন</a>
         </form>
 
         <form id="register-form" class="hidden">
@@ -209,132 +295,421 @@
                 <label>মোবাইল নম্বর</label>
                 <input type="tel" id="reg-phone" placeholder="01XXXXXXXXX" required>
             </div>
-            <button type="submit" class="btn">অ্যাকাউন্ট তৈরি করুন</button>
-            <a class="toggle-link" onclick="toggleForm('login')">আগের অ্যাকাউন্টে লগইন করুন</a>
+            <button type="submit" class="btn btn-full">অ্যাকাউন্ট খুলুন</button>
+            <a class="toggle-link" onclick="toggleAuth('login')">আগের অ্যাকাউন্টে লগইন করুন</a>
         </form>
     </div>
 
-    <!-- মূল ড্যাশবোর্ড সেকশন -->
-    <div class="box dashboard-box hidden" id="dashboard">
-        <div class="header-bar">
-            <div class="header-left">
+    <!-- মূল ড্যাশবোর্ড -->
+    <div class="container hidden" id="dashboard">
+        
+        <!-- PDF ডাউনলোডের জন্য শিরোনাম -->
+        <div class="print-header">
+            <h2>খ্রিষ্ট জয়ন্তী যুব সংঘ</h2>
+            <p id="print-subtitle">হিসাব বিবরণী</p>
+        </div>
+
+        <!-- টপ হেডার ও থ্রি-ডট মেনু -->
+        <div class="top-header">
+            <div class="brand-info">
                 <img src="logo.png" alt="লোগো" onerror="this.style.display='none'">
                 <div>
-                    <h3 style="margin:0;">স্বাগতম, <span id="user-display-name"></span>!</h3>
-                    <small style="color: #666;">খ্রিষ্ট জয়ন্তী যুব সংঘ - সদস্য প্যানেল</small>
+                    <h3 style="margin:0;">খ্রিষ্ট জয়ন্তী যুব সংঘ</h3>
+                    <small>স্বাগতম, <strong id="display-user"></strong> <span id="admin-tag" class="admin-badge hidden">অ্যাডমিন</span></small>
                 </div>
             </div>
-            <button class="btn logout-btn" onclick="logout()">লগআউট</button>
-        </div>
 
-        <!-- ১. নোটিশ বোর্ড -->
-        <div class="notice-box">
-            <h4>📢 জরুরি নোটিশ</h4>
-            <p id="notice-text">আগামী শুক্রবার বিকেল ৪টায় সংঘের কার্যালয়ে মাসিক সাধারণ সভা অনুষ্ঠিত হবে। সকল সদস্যকে যথাসময়ে উপস্থিত থাকার জন্য অনুরোধ করা হলো।</p>
-        </div>
-
-        <!-- ২. ফান্ডের হিসাব -->
-        <div class="fund-grid">
-            <div class="fund-card">
-                <h4>সভাপতি ও সম্পাদক ফান্ড</h4>
-                <div class="fund-amount">৳ ১৫,০০০</div>
-            </div>
-            <div class="fund-card">
-                <h4>কমিটিয়াল ফান্ড</h4>
-                <div class="fund-amount">৳ ২৫,৫০০</div>
+            <div class="menu-wrapper">
+                <button class="three-dot-btn" onclick="toggleDropdown()" title="মেনু">⋮</button>
+                <div class="dropdown-menu hidden" id="nav-dropdown">
+                    <button onclick="switchSection('members')" id="tab-members" class="active-tab">১. সদস্যদের নামের তালিকা</button>
+                    <button onclick="switchSection('pres-sec-fund')" id="tab-pres-sec-fund">২. সভাপতি ও সম্পাদক ফান্ড</button>
+                    <button onclick="switchSection('committee-fund')" id="tab-committee-fund">৩. কমিটিয়াল ফান্ড</button>
+                    <button onclick="switchSection('subscription')" id="tab-subscription">৪. সভ্য চাঁদা জমা</button>
+                    <button onclick="logout()" style="color: var(--danger);">🚪 লগআউট</button>
+                </div>
             </div>
         </div>
 
-        <!-- ৩. সদস্যদের তালিকা -->
-        <div class="member-section">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 style="margin: 0;">সদস্যদের তালিকা</h4>
-                <span style="background: #2c3e50; color: white; padding: 3px 10px; border-radius: 12px; font-size: 13px;">মোট সদস্য: <span id="total-members">৪</span> জন</span>
+        <!-- সবসময় ভিজিবল জরুরি নোটিশ -->
+        <div class="notice-banner">
+            <div class="notice-header">
+                <h4>📢 জরুরি নোটিশ</h4>
+                <button class="btn btn-sm admin-only hidden no-print" onclick="editNotice()">✏️ নোটিশ পরিবর্তন</button>
             </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ক্রম</th>
-                        <th>সদস্যের নাম</th>
-                        <th>পদবী</th>
-                        <th>মোবাইল নম্বর</th>
-                    </tr>
-                </thead>
-                <tbody id="member-list">
-                    <tr>
-                        <td>০১</td>
-                        <td>সদস্য ১ (নাম দিন)</td>
-                        <td>সভাপতি</td>
-                        <td>017XXXXXXXX</td>
-                    </tr>
-                    <tr>
-                        <td>০২</td>
-                        <td>সদস্য ২ (নাম দিন)</td>
-                        <td>সাধারণ সম্পাদক</td>
-                        <td>018XXXXXXXX</td>
-                    </tr>
-                    <tr>
-                        <td>০৩</td>
-                        <td>সদস্য ৩ (নাম দিন)</td>
-                        <td>কোষাধ্যক্ষ (ক্যাশিয়ার)</td>
-                        <td>019XXXXXXXX</td>
-                    </tr>
-                    <tr>
-                        <td>০৪</td>
-                        <td>dip</td>
-                        <td>সদস্য</td>
-                        <td>01700000000</td>
-                    </tr>
-                </tbody>
-            </table>
+            <p id="notice-content"></p>
         </div>
+
+        <!-- সেকশন ১: সদস্যদের নামের তালিকা -->
+        <div id="sec-members" class="content-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="margin:0;">সদস্যদের নামের তালিকা</h3>
+                <span style="background:var(--primary); color:white; padding:4px 12px; border-radius:15px; font-size:13px;">মোট সদস্য: <span id="member-count">0</span> জন</span>
+            </div>
+
+            <!-- অ্যাডমিন নতুন সদস্য যোগ করার ফর্ম -->
+            <div class="admin-form-box admin-only hidden">
+                <h4 style="margin-bottom:10px; font-size:14px;">+ নতুন সদস্য যোগ করুন</h4>
+                <div class="inline-inputs">
+                    <input type="text" id="new-member-name" placeholder="সদস্যের নাম">
+                    <input type="text" id="new-member-role" placeholder="পদবী (যেমন: সদস্য / সভাপতি)">
+                    <input type="tel" id="new-member-phone" placeholder="মোবাইল নম্বর">
+                    <button class="btn btn-success" onclick="addMember()">যোগ করুন</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ক্রম</th>
+                            <th>নাম</th>
+                            <th>পদবী</th>
+                            <th>মোবাইল নম্বর</th>
+                            <th class="admin-only hidden no-print">অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="members-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- সেকশন ২: সভাপতি ও সম্পাদক ফান্ড -->
+        <div id="sec-pres-sec-fund" class="content-section hidden">
+            <h3>সভাপতি ও সম্পাদক ফান্ড</h3>
+
+            <!-- অ্যাডমিন ফান্ড এন্ট্রি ফর্ম -->
+            <div class="admin-form-box admin-only hidden">
+                <h4 style="margin-bottom:10px; font-size:14px;">+ ফান্ডে টাকা যোগ করুন</h4>
+                <div class="inline-inputs">
+                    <input type="text" id="ps-donor-name" placeholder="দাতার নাম (যেমন: দীপ দাস)">
+                    <input type="number" id="ps-amount" placeholder="টাকার পরিমাণ (যেমন: 500)">
+                    <button class="btn btn-success" onclick="addFund('ps')">জমা করুন</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ক্রম</th>
+                            <th>নাম</th>
+                            <th>তারিখ</th>
+                            <th>টাকার পরিমাণ</th>
+                            <th class="admin-only hidden no-print">মুছুন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ps-fund-body"></tbody>
+                </table>
+            </div>
+
+            <div class="total-bar">
+                <span>মোট জমা ফান্ড:</span>
+                <span>৳ <span id="ps-total">0</span></span>
+            </div>
+            <div style="text-align:right; margin-top:15px;" class="no-print">
+                <button class="btn" onclick="downloadPDF('সভাপতি ও সম্পাদক ফান্ড')">📄 PDF ডাউনলোড করুন</button>
+            </div>
+        </div>
+
+        <!-- সেকশন ৩: কমিটিয়াল ফান্ড -->
+        <div id="sec-committee-fund" class="content-section hidden">
+            <h3>কমিটিয়াল ফান্ড</h3>
+
+            <!-- অ্যাডমিন ফান্ড এন্ট্রি ফর্ম -->
+            <div class="admin-form-box admin-only hidden">
+                <h4 style="margin-bottom:10px; font-size:14px;">+ কমিটিয়াল ফান্ডে টাকা যোগ করুন</h4>
+                <div class="inline-inputs">
+                    <input type="text" id="cm-donor-name" placeholder="দাতার নাম (যেমন: প্রিন্স)">
+                    <input type="number" id="cm-amount" placeholder="টাকার পরিমাণ (যেমন: 1000)">
+                    <button class="btn btn-success" onclick="addFund('cm')">জমা করুন</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ক্রম</th>
+                            <th>নাম</th>
+                            <th>তারিখ</th>
+                            <th>টাকার পরিমাণ</th>
+                            <th class="admin-only hidden no-print">মুছুন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cm-fund-body"></tbody>
+                </table>
+            </div>
+
+            <div class="total-bar">
+                <span>মোট কমিটিয়াল ফান্ড:</span>
+                <span>৳ <span id="cm-total">0</span></span>
+            </div>
+            <div style="text-align:right; margin-top:15px;" class="no-print">
+                <button class="btn" onclick="downloadPDF('কমিটিয়াল ফান্ড')">📄 PDF ডাউনলোড করুন</button>
+            </div>
+        </div>
+
+        <!-- সেকশন ৪: সভ্য চাঁদা জমা -->
+        <div id="sec-subscription" class="content-section hidden">
+            <h3>সভ্য চাঁদা জমা</h3>
+            <div class="coming-soon-box">
+                <h2 style="color: #f59e0b; margin-bottom: 10px;">⏳ কাজ চলমান রয়েছে</h2>
+                <p style="font-size: 16px; color: #475569;">কয়েকদিনের মধ্যেই এই অপশনটি ওয়েবসাইটে যুক্ত করা হবে। আমাদের সাথে থাকার জন্য ধন্যবাদ।</p>
+            </div>
+        </div>
+
     </div>
 
     <script>
-        function toggleForm(type) {
-            if (type === 'register') {
-                document.getElementById('login-form').classList.add('hidden');
-                document.getElementById('register-form').classList.remove('hidden');
-            } else {
-                document.getElementById('register-form').classList.add('hidden');
-                document.getElementById('login-form').classList.remove('hidden');
-            }
+        // ==========================================
+        // এখানে ৩ জন অ্যাডমিনের মোবাইল নম্বর সেট করুন
+        // এই ৩টি নম্বর দিয়ে লগইন করলে এডিট করার সব অপশন দেখাবে
+        // ==========================================
+        const ADMIN_PHONES = [
+            "01700000001", // অ্যাডমিন ১ (যেমন: দীপ দাস এর নম্বর দিন)
+            "01700000002", // অ্যাডমিন ২ (যেমন: প্রিন্স এর নম্বর দিন)
+            "01700000003"  // অ্যাডমিন ৩ (যেমন: জয়া এর নম্বর দিন)
+        ];
+
+        let isAdmin = false;
+
+        // ডিফল্ট ডেটা লোড করা
+        let noticeText = localStorage.getItem('kj_notice') || "আগামী শুক্রবার বিকেল ৪টায় সংঘের কার্যালয়ে মাসিক সাধারণ সভা অনুষ্ঠিত হবে। সকল সদস্যকে উপস্থিত থাকার অনুরোধ করা হলো।";
+        
+        let membersData = JSON.parse(localStorage.getItem('kj_members')) || [
+            { name: "দীপ দাস", role: "সভাপতি", phone: "01700000001" },
+            { name: "প্রিন্স", role: "সাধারণ সম্পাদক", phone: "01700000002" },
+            { name: "জয়া", role: "কোষাধ্যক্ষ", phone: "01700000003" }
+        ];
+
+        let psFundData = JSON.parse(localStorage.getItem('kj_ps_fund')) || [
+            { name: "দীপ দাস", date: "১১/১২/২০২৬", amount: 500 },
+            { name: "প্রিন্স", date: "১১/১২/২০২৬", amount: 1000 },
+            { name: "জয়া", date: "১১/১২/২০২৬", amount: 10000 }
+        ];
+
+        let cmFundData = JSON.parse(localStorage.getItem('kj_cm_fund')) || [
+            { name: "দীপ দাস", date: "১১/১২/২০২৬", amount: 1000 },
+            { name: "প্রিন্স", date: "১১/১২/২০২৬", amount: 1500 }
+        ];
+
+        // লগইন ও রেজিস্ট্রেশন ফর্ম টগল
+        function toggleAuth(type) {
+            document.getElementById('login-form').classList.toggle('hidden', type === 'register');
+            document.getElementById('register-form').classList.toggle('hidden', type === 'login');
         }
 
-        // নতুন অ্যাকাউন্ট তৈরি
         document.getElementById('register-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            const name = document.getElementById('reg-name').value;
-            const phone = document.getElementById('reg-phone').value;
-            localStorage.setItem(phone, name);
-            alert('অ্যাকাউন্ট তৈরি সফল হয়েছে! এখন লগইন করুন।');
-            toggleForm('login');
+            const name = document.getElementById('reg-name').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            localStorage.setItem('user_' + phone, name);
+            alert('অ্যাকাউন্ট তৈরি হয়েছে! এখন লগইন করুন।');
+            toggleAuth('login');
         });
 
-        // লগইন প্রক্রিয়া
         document.getElementById('login-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            const name = document.getElementById('login-name').value;
-            const phone = document.getElementById('login-phone').value;
-            const savedName = localStorage.getItem(phone);
+            const name = document.getElementById('login-name').value.trim();
+            const phone = document.getElementById('login-phone').value.trim();
+            
+            // অ্যাডমিন চেক করা
+            isAdmin = ADMIN_PHONES.includes(phone);
 
-            if (savedName && savedName.toLowerCase() === name.toLowerCase()) {
-                showDashboard(savedName);
-            } else {
-                // প্রথমবার টেস্টিংয়ের জন্য যেকোনো নাম-নম্বরে ঢুকতে চাইলে নিচের লাইনটি কাজ করবে
-                showDashboard(name);
-            }
-        });
-
-        function showDashboard(name) {
             document.getElementById('auth-box').classList.add('hidden');
             document.getElementById('dashboard').classList.remove('hidden');
-            document.getElementById('user-display-name').innerText = name;
-        }
+            document.getElementById('display-user').innerText = name;
+
+            if (isAdmin) {
+                document.getElementById('admin-tag').classList.remove('hidden');
+                document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+            } else {
+                document.getElementById('admin-tag').classList.add('hidden');
+                document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+            }
+
+            renderAll();
+        });
 
         function logout() {
-            document.getElementById('dashboard').classList.add('hidden');
-            document.getElementById('auth-box').classList.remove('hidden');
+            location.reload();
+        }
+
+        // থ্রি-ডট মেনু খোলা ও বন্ধ করা
+        function toggleDropdown() {
+            document.getElementById('nav-dropdown').classList.toggle('hidden');
+        }
+
+        // বাইরে ক্লিক করলে মেনু বন্ধ হবে
+        window.onclick = function(event) {
+            if (!event.target.matches('.three-dot-btn')) {
+                const dropdown = document.getElementById('nav-dropdown');
+                if (dropdown && !dropdown.classList.contains('hidden')) {
+                    dropdown.classList.add('hidden');
+                }
+            }
+        }
+
+        // সেকশন পরিবর্তন করা
+        function switchSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('sec-' + sectionId).classList.remove('hidden');
+
+            document.querySelectorAll('.dropdown-menu button').forEach(btn => btn.classList.remove('active-tab'));
+            const activeTab = document.getElementById('tab-' + sectionId);
+            if (activeTab) activeTab.classList.add('active-tab');
+        }
+
+        // নোটিশ এডিট করা
+        function editNotice() {
+            const updated = prompt("নতুন জরুরি নোটিশ লিখুন:", noticeText);
+            if (updated !== null && updated.trim() !== "") {
+                noticeText = updated.trim();
+                localStorage.setItem('kj_notice', noticeText);
+                renderAll();
+            }
+        }
+
+        // সদস্য যোগ ও পদবী পরিবর্তন
+        function addMember() {
+            const name = document.getElementById('new-member-name').value.trim();
+            const role = document.getElementById('new-member-role').value.trim() || "সদস্য";
+            const phone = document.getElementById('new-member-phone').value.trim();
+
+            if (!name || !phone) {
+                alert("দয়া করে নাম এবং মোবাইল নম্বর লিখুন।");
+                return;
+            }
+            membersData.push({ name, role, phone });
+            localStorage.setItem('kj_members', JSON.stringify(membersData));
+            
+            document.getElementById('new-member-name').value = "";
+            document.getElementById('new-member-role').value = "";
+            document.getElementById('new-member-phone').value = "";
+            renderAll();
+        }
+
+        function editMemberRole(index) {
+            const newRole = prompt(membersData[index].name + "-এর নতুন পদবী লিখুন:", membersData[index].role);
+            if (newRole !== null && newRole.trim() !== "") {
+                membersData[index].role = newRole.trim();
+                localStorage.setItem('kj_members', JSON.stringify(membersData));
+                renderAll();
+            }
+        }
+
+        function deleteMember(index) {
+            if (confirm("আপনি কি এই সদস্যকে তালিকা থেকে মুছে ফেলতে চান?")) {
+                membersData.splice(index, 1);
+                localStorage.setItem('kj_members', JSON.stringify(membersData));
+                renderAll();
+            }
+        }
+
+        // ফান্ডে টাকা যোগ ও মুছে ফেলা
+        function addFund(type) {
+            const nameInput = document.getElementById(type === 'ps' ? 'ps-donor-name' : 'cm-donor-name');
+            const amountInput = document.getElementById(type === 'ps' ? 'ps-amount' : 'cm-amount');
+            
+            const name = nameInput.value.trim();
+            const amount = parseFloat(amountInput.value);
+
+            if (!name || isNaN(amount) || amount <= 0) {
+                alert("দয়া করে সঠিক নাম ও টাকার পরিমাণ লিখুন।");
+                return;
+            }
+
+            const today = new Date().toLocaleDateString('bn-BD');
+            const entry = { name, date: today, amount };
+
+            if (type === 'ps') {
+                psFundData.push(entry);
+                localStorage.setItem('kj_ps_fund', JSON.stringify(psFundData));
+            } else {
+                cmFundData.push(entry);
+                localStorage.setItem('kj_cm_fund', JSON.stringify(cmFundData));
+            }
+
+            nameInput.value = "";
+            amountInput.value = "";
+            renderAll();
+        }
+
+        function deleteFund(type, index) {
+            if (confirm("এই হিসাবটি মুছে ফেলতে চান?")) {
+                if (type === 'ps') {
+                    psFundData.splice(index, 1);
+                    localStorage.setItem('kj_ps_fund', JSON.stringify(psFundData));
+                } else {
+                    cmFundData.splice(index, 1);
+                    localStorage.setItem('kj_cm_fund', JSON.stringify(cmFundData));
+                }
+                renderAll();
+            }
+        }
+
+        // সব ডেটা স্ক্রিনে দেখানো
+        function renderAll() {
+            document.getElementById('notice-content').innerText = noticeText;
+
+            // সদস্য তালিকা রেন্ডার
+            const mBody = document.getElementById('members-table-body');
+            mBody.innerHTML = "";
+            membersData.forEach((m, i) => {
+                mBody.innerHTML += `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td><strong>${m.name}</strong></td>
+                        <td>${m.role} ${isAdmin ? `<button class="btn btn-sm no-print" style="margin-left:5px; padding:2px 6px; font-size:11px;" onclick="editMemberRole(${i})">পদবী বদলান</button>` : ''}</td>
+                        <td>${m.phone}</td>
+                        <td class="${isAdmin ? '' : 'hidden'} no-print"><button class="btn btn-danger" onclick="deleteMember(${i})">মুছুন</button></td>
+                    </tr>
+                `;
+            });
+            document.getElementById('member-count').innerText = membersData.length;
+
+            // সভাপতি-সম্পাদক ফান্ড রেন্ডার
+            const psBody = document.getElementById('ps-fund-body');
+            psBody.innerHTML = "";
+            let psTotal = 0;
+            psFundData.forEach((item, i) => {
+                psTotal += item.amount;
+                psBody.innerHTML += `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${item.name}</td>
+                        <td>${item.date}</td>
+                        <td>৳ ${item.amount}</td>
+                        <td class="${isAdmin ? '' : 'hidden'} no-print"><button class="btn btn-danger" onclick="deleteFund('ps', ${i})">মুছুন</button></td>
+                    </tr>
+                `;
+            });
+            document.getElementById('ps-total').innerText = psTotal;
+
+            // কমিটিয়াল ফান্ড রেন্ডার
+            const cmBody = document.getElementById('cm-fund-body');
+            cmBody.innerHTML = "";
+            let cmTotal = 0;
+            cmFundData.forEach((item, i) => {
+                cmTotal += item.amount;
+                cmBody.innerHTML += `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${item.name}</td>
+                        <td>${item.date}</td>
+                        <td>৳ ${item.amount}</td>
+                        <td class="${isAdmin ? '' : 'hidden'} no-print"><button class="btn btn-danger" onclick="deleteFund('cm', ${i})">মুছুন</button></td>
+                    </tr>
+                `;
+            });
+            document.getElementById('cm-total').innerText = cmTotal;
+        }
+
+        // PDF ডাউনলোড ফাংশন
+        function downloadPDF(title) {
+            document.getElementById('print-subtitle').innerText = title + " - হিসাব বিবরণী";
+            window.print();
         }
     </script>
 </body>
