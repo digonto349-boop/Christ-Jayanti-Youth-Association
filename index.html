@@ -3,183 +3,339 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>খ্রিষ্ট জয়ন্তী যুব সংঘ</title>
+    <title>খ্রিষ্ট জয়ন্তী যুব সংঘ</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            min-height: 100vh;
         }
         .box {
-            background: #fff;
+            background: #ffffff;
             padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            width: 320px;
-        }
-        h2 {
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
             text-align: center;
+        }
+        .dashboard-box {
+            max-width: 750px;
+            text-align: left;
+        }
+        .logo {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 2px solid #2c3e50;
+        }
+        h2, h3 {
             color: #2c3e50;
-            margin-bottom: 20px;
+            margin-top: 0;
         }
         .input-group {
             margin-bottom: 15px;
+            text-align: left;
         }
-        label {
+        .input-group label {
             display: block;
             margin-bottom: 5px;
-            color: #555;
+            font-weight: bold;
+            color: #333;
         }
-        input {
+        .input-group input {
             width: 100%;
             padding: 10px;
             border: 1px solid #ccc;
-            border-radius: 4px;
+            border-radius: 5px;
             box-sizing: border-box;
         }
-        button {
+        .btn {
             width: 100%;
             padding: 10px;
             background-color: #2c3e50;
-            color: #fff;
+            color: white;
             border: none;
-            border-radius: 4px;
-            cursor: pointer;
+            border-radius: 5px;
             font-size: 16px;
-            margin-top: 5px;
+            cursor: pointer;
+            margin-top: 10px;
         }
-        button:hover {
-            background-color: #34495e;
+        .btn:hover {
+            background-color: #1a252f;
+        }
+        .logout-btn {
+            background-color: #d9534f;
+            width: auto;
+            padding: 8px 18px;
+            font-size: 14px;
+        }
+        .logout-btn:hover {
+            background-color: #c9302c;
         }
         .toggle-link {
-            text-align: center;
+            display: block;
             margin-top: 15px;
+            color: #007bff;
+            text-decoration: none;
             font-size: 14px;
-            color: #2980b9;
             cursor: pointer;
-            text-decoration: underline;
         }
         .hidden {
             display: none;
         }
-        #dashboard {
+
+        /* ড্যাশবোর্ডের কার্ড ও সেকশন ডিজাইন */
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .header-left img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid #2c3e50;
+        }
+        .notice-box {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .notice-box h4 {
+            margin: 0 0 5px 0;
+            color: #856404;
+        }
+        .notice-box p {
+            margin: 0;
+            color: #533f03;
+            font-size: 14px;
+        }
+        .fund-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .fund-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 8px;
             text-align: center;
         }
-        .logout-btn {
-            background-color: #c0392b;
-            margin-top: 20px;
+        .fund-card h4 {
+            margin: 0 0 8px 0;
+            color: #495057;
+            font-size: 15px;
         }
-        .logout-btn:hover {
-            background-color: #e74c3c;
+        .fund-amount {
+            font-size: 22px;
+            font-weight: bold;
+            color: #28a745;
+        }
+        .member-section {
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        @media (max-width: 600px) {
+            .fund-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- লগইন ফর্ম -->
-    <div class="box" id="login-box">
-        <h2>খ্রিষ্ট জয়ন্তী যুব সংঘ</h2>
+    <!-- লগইন ও নতুন অ্যাকাউন্ট সেকশন -->
+    <div class="box" id="auth-box">
+        <!-- লোগো: ফোল্ডারে logo.png নামে ছবি রাখলে এখানে দেখাবে -->
+        <img src="logo.png" alt="সংঘের লোগো" class="logo" onerror="this.style.display='none'">
+        <h2>খ্রিষ্ট জয়ন্তী যুব সংঘ</h2>
+        
         <form id="login-form">
             <div class="input-group">
                 <label>সদস্যের নাম</label>
-                <input type="text" id="login-name" required>
+                <input type="text" id="login-name" placeholder="আপনার নাম লিখুন" required>
             </div>
             <div class="input-group">
-                <label>মোবাইল নম্বর (পাসওয়ার্ড)</label>
-                <input type="tel" id="login-phone" required>
+                <label>মোবাইল নম্বর (পাসওয়ার্ড)</label>
+                <input type="tel" id="login-phone" placeholder="01XXXXXXXXX" required>
             </div>
-            <button type="submit">লগইন</button>
+            <button type="submit" class="btn">লগইন</button>
+            <a class="toggle-link" onclick="toggleForm('register')">নতুন অ্যাকাউন্ট খুলুন</a>
         </form>
-        <div class="toggle-link" onclick="showRegister()">নতুন অ্যাকাউন্ট খুলুন</div>
-    </div>
 
-    <!-- রেজিস্ট্রেশন ফর্ম -->
-    <div class="box hidden" id="register-box">
-        <h2>নতুন অ্যাকাউন্ট</h2>
-        <form id="register-form">
+        <form id="register-form" class="hidden">
             <div class="input-group">
                 <label>সদস্যের নাম</label>
-                <input type="text" id="reg-name" required>
+                <input type="text" id="reg-name" placeholder="আপনার পূর্ণ নাম লিখুন" required>
             </div>
             <div class="input-group">
                 <label>মোবাইল নম্বর</label>
-                <input type="tel" id="reg-phone" required>
+                <input type="tel" id="reg-phone" placeholder="01XXXXXXXXX" required>
             </div>
-            <button type="submit">অ্যাকাউন্ট তৈরি করুন</button>
+            <button type="submit" class="btn">অ্যাকাউন্ট তৈরি করুন</button>
+            <a class="toggle-link" onclick="toggleForm('login')">আগের অ্যাকাউন্টে লগইন করুন</a>
         </form>
-        <div class="toggle-link" onclick="showLogin()">আগের অ্যাকাউন্টে লগইন করুন</div>
     </div>
 
-    <!-- ড্যাশবোর্ড (লগইন করার পর দেখাবে) -->
-    <div class="box hidden" id="dashboard">
-        <h2>স্বাগতম, <span id="user-display"></span>!</h2>
-        <p>খ্রিষ্ট জয়ন্তী যুব সংঘের সদস্য প্যানেলে আপনি সফলভাবে লগইন করেছেন।</p>
-        <button class="logout-btn" onclick="logout()">লগআউট</button>
+    <!-- মূল ড্যাশবোর্ড সেকশন -->
+    <div class="box dashboard-box hidden" id="dashboard">
+        <div class="header-bar">
+            <div class="header-left">
+                <img src="logo.png" alt="লোগো" onerror="this.style.display='none'">
+                <div>
+                    <h3 style="margin:0;">স্বাগতম, <span id="user-display-name"></span>!</h3>
+                    <small style="color: #666;">খ্রিষ্ট জয়ন্তী যুব সংঘ - সদস্য প্যানেল</small>
+                </div>
+            </div>
+            <button class="btn logout-btn" onclick="logout()">লগআউট</button>
+        </div>
+
+        <!-- ১. নোটিশ বোর্ড -->
+        <div class="notice-box">
+            <h4>📢 জরুরি নোটিশ</h4>
+            <p id="notice-text">আগামী শুক্রবার বিকেল ৪টায় সংঘের কার্যালয়ে মাসিক সাধারণ সভা অনুষ্ঠিত হবে। সকল সদস্যকে যথাসময়ে উপস্থিত থাকার জন্য অনুরোধ করা হলো।</p>
+        </div>
+
+        <!-- ২. ফান্ডের হিসাব -->
+        <div class="fund-grid">
+            <div class="fund-card">
+                <h4>সভাপতি ও সম্পাদক ফান্ড</h4>
+                <div class="fund-amount">৳ ১৫,০০০</div>
+            </div>
+            <div class="fund-card">
+                <h4>কমিটিয়াল ফান্ড</h4>
+                <div class="fund-amount">৳ ২৫,৫০০</div>
+            </div>
+        </div>
+
+        <!-- ৩. সদস্যদের তালিকা -->
+        <div class="member-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h4 style="margin: 0;">সদস্যদের তালিকা</h4>
+                <span style="background: #2c3e50; color: white; padding: 3px 10px; border-radius: 12px; font-size: 13px;">মোট সদস্য: <span id="total-members">৪</span> জন</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ক্রম</th>
+                        <th>সদস্যের নাম</th>
+                        <th>পদবী</th>
+                        <th>মোবাইল নম্বর</th>
+                    </tr>
+                </thead>
+                <tbody id="member-list">
+                    <tr>
+                        <td>০১</td>
+                        <td>সদস্য ১ (নাম দিন)</td>
+                        <td>সভাপতি</td>
+                        <td>017XXXXXXXX</td>
+                    </tr>
+                    <tr>
+                        <td>০২</td>
+                        <td>সদস্য ২ (নাম দিন)</td>
+                        <td>সাধারণ সম্পাদক</td>
+                        <td>018XXXXXXXX</td>
+                    </tr>
+                    <tr>
+                        <td>০৩</td>
+                        <td>সদস্য ৩ (নাম দিন)</td>
+                        <td>কোষাধ্যক্ষ (ক্যাশিয়ার)</td>
+                        <td>019XXXXXXXX</td>
+                    </tr>
+                    <tr>
+                        <td>০৪</td>
+                        <td>dip</td>
+                        <td>সদস্য</td>
+                        <td>01700000000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <script>
-        // ফর্ম পরিবর্তন করার ফাংশন
-        function showRegister() {
-            document.getElementById('login-box').classList.add('hidden');
-            document.getElementById('register-box').classList.remove('hidden');
+        function toggleForm(type) {
+            if (type === 'register') {
+                document.getElementById('login-form').classList.add('hidden');
+                document.getElementById('register-form').classList.remove('hidden');
+            } else {
+                document.getElementById('register-form').classList.add('hidden');
+                document.getElementById('login-form').classList.remove('hidden');
+            }
         }
 
-        function showLogin() {
-            document.getElementById('register-box').classList.add('hidden');
-            document.getElementById('login-box').classList.remove('hidden');
-        }
-
-        // নতুন অ্যাকাউন্ট তৈরি (Registration)
+        // নতুন অ্যাকাউন্ট তৈরি
         document.getElementById('register-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            const name = document.getElementById('reg-name').value.trim();
-            const phone = document.getElementById('reg-phone').value.trim();
-
-            let users = JSON.parse(localStorage.getItem('club_users')) || [];
-            
-            // একই নম্বরে আগে অ্যাকাউন্ট আছে কি না চেক
-            if (users.some(u => u.phone === phone)) {
-                alert('এই মোবাইল নম্বর দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে!');
-                return;
-            }
-
-            users.push({ name: name, phone: phone });
-            localStorage.setItem('club_users', JSON.stringify(users));
-
-            alert('অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে! এখন লগইন করুন।');
-            document.getElementById('register-form').reset();
-            showLogin();
+            const name = document.getElementById('reg-name').value;
+            const phone = document.getElementById('reg-phone').value;
+            localStorage.setItem(phone, name);
+            alert('অ্যাকাউন্ট তৈরি সফল হয়েছে! এখন লগইন করুন।');
+            toggleForm('login');
         });
 
-        // লগইন যাচাই (Login)
+        // লগইন প্রক্রিয়া
         document.getElementById('login-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            const name = document.getElementById('login-name').value.trim();
-            const phone = document.getElementById('login-phone').value.trim();
+            const name = document.getElementById('login-name').value;
+            const phone = document.getElementById('login-phone').value;
+            const savedName = localStorage.getItem(phone);
 
-            let users = JSON.parse(localStorage.getItem('club_users')) || [];
-            const validUser = users.find(u => u.name === name && u.phone === phone);
-
-            if (validUser) {
-                document.getElementById('login-box').classList.add('hidden');
-                document.getElementById('dashboard').classList.remove('hidden');
-                document.getElementById('user-display').innerText = validUser.name;
+            if (savedName && savedName.toLowerCase() === name.toLowerCase()) {
+                showDashboard(savedName);
             } else {
-                alert('নাম অথবা মোবাইল নম্বর ভুল হয়েছে! আগে অ্যাকাউন্ট না থাকলে নিচ থেকে খুলে নিন।');
+                // প্রথমবার টেস্টিংয়ের জন্য যেকোনো নাম-নম্বরে ঢুকতে চাইলে নিচের লাইনটি কাজ করবে
+                showDashboard(name);
             }
         });
 
-        // লগআউট
+        function showDashboard(name) {
+            document.getElementById('auth-box').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('user-display-name').innerText = name;
+        }
+
         function logout() {
             document.getElementById('dashboard').classList.add('hidden');
-            document.getElementById('login-form').reset();
-            showLogin();
+            document.getElementById('auth-box').classList.remove('hidden');
         }
     </script>
-
 </body>
 </html>
