@@ -712,5 +712,15 @@
             window.print();
         }
     </script>
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://ftjfwcewppgjzupqdatn.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MO-v1PRyeAWWkKbsn4NCbA_vXMdAF2o";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+</script>
 </body>
 </html>
