@@ -260,17 +260,21 @@
         // এখানে ৩ জন অ্যাডমিনের মোবাইল নম্বর দিন (শুধু এই ৩ জন এডিট/ডিলিট/পোস্ট করতে পারবে)
         const ADMIN_PHONES = [
             '01754703852',
-            '01581935915',
+            '01700000002',
             '01700000003'
         ];
 
         function normalizePhone(phone) {
-            return String(phone || '').replace(/\D/g, '').replace(/^88/, '');
+            let digits = String(phone || '').replace(/\D/g, '');
+            if (digits.startsWith('880')) digits = digits.slice(2);
+            if (digits.length === 10 && digits.startsWith('1')) digits = '0' + digits;
+            return digits;
         }
 
         function checkIsAdmin(phone) {
             const normalized = normalizePhone(phone);
-            return ADMIN_PHONES.map(normalizePhone).includes(normalized);
+            if (!normalized) return false;
+            return ADMIN_PHONES.some(p => normalizePhone(p) === normalized);
         }
 
         function requireAdmin() {
@@ -309,7 +313,7 @@
                     alert('সদস্য খুঁজে পাওয়া যায়নি। অনুগ্রহ করে সঠিক মোবাইল নম্বর দিন।');
                 } else {
                     currentUser = data;
-                    isAdmin = checkIsAdmin(data.phone || phone);
+                    isAdmin = checkIsAdmin(data.phone) || checkIsAdmin(phone);
                     updateUserStatusBar();
                     hideAdminElements();
                     showApp();
@@ -386,6 +390,7 @@
             if (sectionId === 'pres-sec-fund') fetchFunds('ps_fund');
             if (sectionId === 'comm-fund') fetchFunds('comm_fund');
             if (sectionId === 'sub-status') fetchSubscriptions();
+            hideAdminElements();
         }
 
         // Data Fetching & Rendering
