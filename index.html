@@ -31,10 +31,11 @@
         .menu-btn { padding: 8px 16px; background-color: #e2e8f0; border: none; border-radius: 20px; cursor: pointer; font-weight: 500; white-space: nowrap; }
         .menu-btn.active { background-color: var(--primary); color: white; }
         .notice-banner { display: block !important; text-align: center; margin-bottom: 20px; border-top: 2px solid #000; padding-bottom: 10px; padding-top: 10px; background: #fefce8; }
+        .role-badge { font-size: 0.85em; text-align: center; margin-bottom: 12px; color: #475569; }
         @media print {
             body { background: white; padding: 0; }
             .container { box-shadow: none; max-width: 100%; padding: 0; }
-            .hide-on-print, .admin-form-box, .menu-wrapper, .notice-banner { display: none !important; }
+            .hide-on-print, .admin-form-box, .menu-wrapper, .notice-banner, .role-badge { display: none !important; }
             .print-header { display: block !important; text-align: center; margin-bottom: 20px; border-bottom: 1px solid #000; padding-bottom: 10px; }
         }
         .print-header { display: none; }
@@ -90,6 +91,7 @@
     <!-- Main Application Section -->
     <div id="main-container" class="container hidden">
         <h2 style="text-align: center;">খ্রিস্ট জয়ন্তী যুব সংঘ</h2>
+        <div id="user-status-bar" class="role-badge"></div>
         
         <div id="print-header" class="print-header">
             <h3>খ্রিস্ট জয়ন্তী যুব সংঘ</h3>
@@ -255,6 +257,30 @@
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_MO-v1PRyeAWWkKbsn4NCbA_vXMdAF2o';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+        // এখানে ৩ জন অ্যাডমিনের মোবাইল নম্বর দিন (শুধু এই ৩ জন এডিট/ডিলিট/পোস্ট করতে পারবে)
+        const ADMIN_PHONES = [
+            '01754703852',
+            '01581935915',
+            '01700000003'
+        ];
+
+        function normalizePhone(phone) {
+            return String(phone || '').replace(/\D/g, '').replace(/^88/, '');
+        }
+
+        function checkIsAdmin(phone) {
+            const normalized = normalizePhone(phone);
+            return ADMIN_PHONES.map(normalizePhone).includes(normalized);
+        }
+
+        function requireAdmin() {
+            if (!isAdmin) {
+                alert('শুধুমাত্র নির্ধারিত ৩ জন অ্যাডমিন এই কাজটি করতে পারবেন।');
+                return false;
+            }
+            return true;
+        }
+
         let currentUser = null;
         let isAdmin = false;
 
@@ -268,23 +294,23 @@
         document.getElementById('login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('login-name').value.trim();
-            const phone = document.getElementById('login-phone').value.trim();
+            const phone = normalizePhone(document.getElementById('login-phone').value.trim());
 
             try {
                 const { data, error } = await supabaseClient
                     .from('members')
                     .select('*')
-                    .eq('name', name)
                     .eq('phone', phone)
                     .maybeSingle();
 
                 if (error) {
                     alert('সার্ভার এরর: ' + error.message);
                 } else if (!data) {
-                    alert('সদস্য খুঁজে পাওয়া যায়নি। অনুগ্রহ করে সঠিক নাম ও মোবাইল নম্বর দিন।');
+                    alert('সদস্য খুঁজে পাওয়া যায়নি। অনুগ্রহ করে সঠিক মোবাইল নম্বর দিন।');
                 } else {
                     currentUser = data;
-                    isAdmin = ['প্রেসিডেন্ট', 'সেক্রেটারি'].includes(data.role);
+                    isAdmin = checkIsAdmin(data.phone || phone);
+                    updateUserStatusBar();
                     hideAdminElements();
                     showApp();
                 }
@@ -296,7 +322,7 @@
         document.getElementById('register-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('register-name').value.trim();
-            const phone = document.getElementById('register-phone').value.trim();
+            const phone = normalizePhone(document.getElementById('register-phone').value.trim());
             const role = document.getElementById('register-role').value;
 
             try {
@@ -310,7 +336,8 @@
                     alert('অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে: ' + error.message);
                 } else {
                     currentUser = data;
-                    isAdmin = ['প্রেসিডেন্ট', 'সেক্রেটারি'].includes(data.role);
+                    isAdmin = checkIsAdmin(phone);
+                    updateUserStatusBar();
                     hideAdminElements();
                     showApp();
                 }
@@ -318,6 +345,13 @@
                 alert('ইন্টারনেট বা সার্ভার সংযোগে সমস্যা হচ্ছে: ' + err.message);
             }
         });
+
+        function updateUserStatusBar() {
+            const bar = document.getElementById('user-status-bar');
+            if (!currentUser) return;
+            const modeText = isAdmin ? 'অ্যাডমিন কন্ট্রোল (সম্পূর্ণ এডিট ও ডিলিট)' : 'সাধারণ সদস্য (শুধু দেখা যাবে)';
+            bar.innerText = `${currentUser.name} (${currentUser.phone}) — ${modeText}`;
+        }
 
         function hideAdminElements() {
             if (!isAdmin) {
@@ -385,9 +419,10 @@
         }
 
         async function addMember() {
+            if (!requireAdmin()) return;
             const name = document.getElementById('new-member-name').value.trim();
             const role = document.getElementById('new-member-role').value.trim();
-            const phone = document.getElementById('new-member-phone').value.trim();
+            const phone = normalizePhone(document.getElementById('new-member-phone').value.trim());
 
             if (!name || !phone) return alert('নাম ও মোবাইল নম্বর দিন');
 
@@ -402,6 +437,7 @@
         }
 
         async function deleteMember(id) {
+            if (!requireAdmin()) return;
             if (!confirm('সদস্য মুছে ফেলতে চান?')) return;
             const { error } = await supabaseClient.from('members').delete().eq('id', id);
             if (error) alert('মুছা যায়নি: ' + error.message);
@@ -432,6 +468,7 @@
         }
 
         async function addFund(table) {
+            if (!requireAdmin()) return;
             const desc = document.getElementById(table === 'ps_fund' ? 'ps-desc' : 'cf-desc').value.trim();
             const amount = document.getElementById(table === 'ps_fund' ? 'ps-amount' : 'cf-amount').value;
 
@@ -447,6 +484,7 @@
         }
 
         async function deleteFund(table, id) {
+            if (!requireAdmin()) return;
             const { error } = await supabaseClient.from(table).delete().eq('id', id);
             if (!error) fetchFunds(table);
         }
@@ -475,6 +513,7 @@
         }
 
         async function addSubscription() {
+            if (!requireAdmin()) return;
             const name = document.getElementById('sub-name').value.trim();
             const amount = document.getElementById('sub-amount').value;
 
@@ -493,6 +532,7 @@
         }
 
         async function deleteSubscription(id) {
+            if (!requireAdmin()) return;
             const { error } = await supabaseClient.from('subscriptions').delete().eq('id', id);
             if (!error) fetchSubscriptions();
         }
@@ -506,6 +546,7 @@
         }
 
         async function updateNotice() {
+            if (!requireAdmin()) return;
             const text = document.getElementById('new-notice').value.trim();
             if (!text) return alert('বিজ্ঞপ্তি লিখুন');
 
