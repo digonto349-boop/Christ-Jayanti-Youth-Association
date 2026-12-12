@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>খ্রিস্ট জয়ন্তী যুব সংঘ</title>
+    <title>খ্রিস্ট জয়ন্তী যুব সংঘ</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
@@ -50,7 +50,7 @@
     <!-- Auth Section -->
     <div id="auth-container" class="container auth-box">
         <img src="logo.png" alt="logo" class="logo" onerror="this.style.display='none'">
-        <h2>খ্রিস্ট জয়ন্তী যুব সংঘ</h2>
+        <h2>খ্রিস্ট জয়ন্তী যুব সংঘ</h2>
         
         <form id="login-form">
             <div class="input-group">
@@ -90,10 +90,10 @@
 
     <!-- Main Application Section -->
     <div id="main-container" class="container hidden">
-        <h2 style="text-align: center;">খ্রিস্ট জয়ন্তী যুব সংঘ</h2>
+        <h2 style="text-align: center;">খ্রিস্ট জয়ন্তী যুব সংঘ</h2>
         
         <div id="print-header" class="print-header">
-            <h3>খ্রিস্ট জয়ন্তী যুব সংঘ</h3>
+            <h3>খ্রিস্ট জয়ন্তী যুব সংঘ</h3>
             <p id="print-subtitle"></p>
         </div>
 
@@ -252,9 +252,9 @@
 
     <!-- Script Section -->
     <script>
-        const SUPABASE_URL = https://ajrfuwzewvpqpyufoetm.supabase.co
-        const SUPABASE_PUBLISHABLE_KEY ='sb_publishable_MO-v1PRyeAWWkKbsn4NCbA_vXMdAF2o'
-        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        const SUPABASE_URL = 'https://ajrfuwzewvpqpyufoetm.supabase.co';
+        const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_MO-v1PRyeAWWkKbsn4NCbA_vXMdAF2o';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
         let currentUser = null;
         let isAdmin = false;
@@ -271,7 +271,7 @@
             const name = document.getElementById('login-name').value.trim();
             const phone = document.getElementById('login-phone').value.trim();
 
-            const { data, error } = await supabase
+            const { data, error } = await supabaseClient
                 .from('members')
                 .select('*')
                 .eq('name', name)
@@ -294,14 +294,14 @@
             const phone = document.getElementById('register-phone').value.trim();
             const role = document.getElementById('register-role').value;
 
-            const { data, error } = await supabase
+            const { data, error } = await supabaseClient
                 .from('members')
                 .insert([{ name, phone, role }])
                 .select()
                 .single();
 
             if (error) {
-                alert('অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে: ' + error.message);
+                alert('অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে: ' + error.message);
             } else {
                 currentUser = data;
                 isAdmin = ['প্রেসিডেন্ট', 'সেক্রেটারি'].includes(data.role);
@@ -356,7 +356,7 @@
 
         // Members
         async function fetchMembers() {
-            const { data, error } = await supabase.from('members').select('*');
+            const { data, error } = await supabaseClient.from('members').select('*');
             if (!error && data) {
                 document.getElementById('member-count').innerText = data.length;
                 const tbody = document.getElementById('members-body');
@@ -382,8 +382,8 @@
 
             if (!name || !phone) return alert('নাম ও মোবাইল নম্বর দিন');
 
-            const { error } = await supabase.from('members').insert([{ name, role, phone }]);
-            if (error) alert('যোগ করা যায়নি: ' + error.message);
+            const { error } = await supabaseClient.from('members').insert([{ name, role, phone }]);
+            if (error) alert('যোগ করা যায়নি: ' + error.message);
             else {
                 document.getElementById('new-member-name').value = '';
                 document.getElementById('new-member-role').value = '';
@@ -394,14 +394,14 @@
 
         async function deleteMember(id) {
             if (!confirm('সদস্য মুছে ফেলতে চান?')) return;
-            const { error } = await supabase.from('members').delete().eq('id', id);
-            if (error) alert('মুছা যায়নি: ' + error.message);
+            const { error } = await supabaseClient.from('members').delete().eq('id', id);
+            if (error) alert('মুছা যায়নি: ' + error.message);
             else fetchMembers();
         }
 
         // Funds
         async function fetchFunds(table) {
-            const { data, error } = await supabase.from(table).select('*').order('created_at', { ascending: false });
+            const { data, error } = await supabaseClient.from(table).select('*').order('created_at', { ascending: false });
             if (!error && data) {
                 const tbody = document.getElementById(table === 'ps_fund' ? 'ps-fund-body' : 'comm-fund-body');
                 tbody.innerHTML = '';
@@ -428,8 +428,8 @@
 
             if (!desc || !amount) return alert('সব তথ্য পূরণ করুন');
 
-            const { error } = await supabase.from(table).insert([{ description: desc, amount: Number(amount) }]);
-            if (error) alert('যোগ করা যায়নি: ' + error.message);
+            const { error } = await supabaseClient.from(table).insert([{ description: desc, amount: Number(amount) }]);
+            if (error) alert('যোগ করা যায়নি: ' + error.message);
             else {
                 document.getElementById(table === 'ps_fund' ? 'ps-desc' : 'cf-desc').value = '';
                 document.getElementById(table === 'ps_fund' ? 'ps-amount' : 'cf-amount').value = '';
@@ -438,13 +438,13 @@
         }
 
         async function deleteFund(table, id) {
-            const { error } = await supabase.from(table).delete().eq('id', id);
+            const { error } = await supabaseClient.from(table).delete().eq('id', id);
             if (!error) fetchFunds(table);
         }
 
         // Subscriptions
         async function fetchSubscriptions() {
-            const { data, error } = await supabase.from('subscriptions').select('*').order('created_at', { ascending: false });
+            const { data, error } = await supabaseClient.from('subscriptions').select('*').order('created_at', { ascending: false });
             if (!error && data) {
                 const tbody = document.getElementById('sub-body');
                 tbody.innerHTML = '';
@@ -471,11 +471,11 @@
 
             if (!name || !amount) return alert('তথ্য পূরণ করুন');
 
-            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
             const currentMonth = months[new Date().getMonth()];
 
-            const { error } = await supabase.from('subscriptions').insert([{ member_name: name, month: currentMonth, amount: Number(amount) }]);
-            if (error) alert('চাঁদা নেওয়া যায়নি: ' + error.message);
+            const { error } = await supabaseClient.from('subscriptions').insert([{ member_name: name, month: currentMonth, amount: Number(amount) }]);
+            if (error) alert('চাঁদা নেওয়া যায়নি: ' + error.message);
             else {
                 document.getElementById('sub-name').value = '';
                 document.getElementById('sub-amount').value = '';
@@ -484,13 +484,13 @@
         }
 
         async function deleteSubscription(id) {
-            const { error } = await supabase.from('subscriptions').delete().eq('id', id);
+            const { error } = await supabaseClient.from('subscriptions').delete().eq('id', id);
             if (!error) fetchSubscriptions();
         }
 
         // Notice Board
         async function fetchNotice() {
-            const { data, error } = await supabase.from('notices').select('*').order('created_at', { ascending: false }).limit(1).single();
+            const { data, error } = await supabaseClient.from('notices').select('*').order('created_at', { ascending: false }).limit(1).single();
             if (!error && data) {
                 document.getElementById('notice-text').innerText = data.text;
             }
@@ -500,8 +500,8 @@
             const text = document.getElementById('new-notice').value.trim();
             if (!text) return alert('বিজ্ঞপ্তি লিখুন');
 
-            const { error } = await supabase.from('notices').insert([{ text }]);
-            if (error) alert('বিজ্ঞপ্তি প্রকাশ করা যায়নি');
+            const { error } = await supabaseClient.from('notices').insert([{ text }]);
+            if (error) alert('বিজ্ঞপ্তি প্রকাশ করা যায়নি');
             else {
                 document.getElementById('new-notice').value = '';
                 fetchNotice();
@@ -515,8 +515,8 @@
         }
 
         // Realtime Updates
-        if (supabase) {
-            supabase.channel('members:realtime')
+        if (supabaseClient) {
+            supabaseClient.channel('members:realtime')
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'members' }, () => {
                     fetchMembers();
                 })
