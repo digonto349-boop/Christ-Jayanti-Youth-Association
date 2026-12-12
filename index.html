@@ -6,178 +6,159 @@
   <title>খ্রিস্ট জয়ন্তী যুব সংঘ</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: Tahoma, Arial, sans-serif;
-      background: #f5f7fb;
+      background: #f4f6fb;
       margin: 0;
       padding: 20px;
-      color: #1f2937;
+      color: #111827;
     }
-    .container {
-      max-width: 780px;
+    .wrap {
+      max-width: 820px;
       margin: 0 auto;
-      background: #fff;
-      padding: 24px;
+      background: #ffffff;
       border-radius: 10px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
     }
-    h1, .sub {
+    h1, .subtitle { text-align: center; margin: 0 0 10px; }
+    .subtitle { color: #4b5563; font-size: 14px; margin-bottom: 18px; }
+    .notice {
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      padding: 10px 12px;
+      border-radius: 6px;
       text-align: center;
-      margin: 0 0 10px;
+      font-weight: bold;
+      margin-bottom: 16px;
     }
-    .sub {
-      color: #4b5563;
+    .status {
+      background: #eff6ff;
+      color: #1e3a8a;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
       font-size: 14px;
-      margin-bottom: 20px;
+      word-break: break-word;
     }
-    .tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 5px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #1d4ed8;
+      color: #fff;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #1e40af; }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #1d4ed8;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 10px;
+      padding: 0;
+      font-size: 14px;
+    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .tab-btn {
       flex: 1;
+      min-width: 110px;
       padding: 10px;
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
-      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
       border-radius: 6px;
       font-weight: bold;
+      cursor: pointer;
     }
     .tab-btn.active {
       background: #1d4ed8;
       color: #fff;
       border-color: #1d4ed8;
     }
-    .card {
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .field {
-      margin-bottom: 12px;
-    }
-    label {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: bold;
-      font-size: 14px;
-    }
-    input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-    }
-    .btn {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 6px;
-      background: #1d4ed8;
-      color: #fff;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .link-btn {
-      background: none;
-      border: none;
-      color: #1d4ed8;
-      cursor: pointer;
-      text-decoration: underline;
-      margin-top: 10px;
-      display: inline-block;
-    }
-    .hidden {
-      display: none;
-    }
-    .msg {
-      padding: 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-      background: #eff6ff;
-      color: #1e3a8a;
-      font-size: 14px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-    }
-    th, td {
-      border: 1px solid #e5e7eb;
-      padding: 8px;
-      text-align: left;
-      font-size: 14px;
-    }
-    th {
-      background: #f3f4f6;
-    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; font-size: 14px; }
+    th { background: #f3f4f6; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <h1>খ্রিস্ট জয়ন্তী যুব সংঘ</h1>
-    <p class="sub">বিজ্ঞপ্তি বোর্ড ও সদস্য পোর্টাল</p>
+    <p class="subtitle">বিজ্ঞপ্তি বোর্ড ও সদস্য পোর্টাল</p>
+    <div class="notice">বিজ্ঞপ্তি: সেবা চালু আছে</div>
+    <div id="statusBox" class="status">সিস্টেম লোড হচ্ছে...</div>
 
-    <div id="statusMsg" class="msg">প্রস্তুত হচ্ছে...</div>
-
-    <!-- Auth Section -->
+    <!-- Auth -->
     <div id="authSection" class="card">
-      <div id="loginBox">
+      <div id="loginView">
         <h2>সদস্য লগইন</h2>
         <div class="field">
           <label for="loginName">সদস্যের নাম</label>
-          <input id="loginName" type="text" placeholder="আপনার নাম লিখুন" />
+          <input id="loginName" type="text" placeholder="আপনার নাম" />
         </div>
         <div class="field">
           <label for="loginPhone">মোবাইল নম্বর</label>
           <input id="loginPhone" type="text" placeholder="017xxxxxxxx" />
         </div>
         <button id="loginBtn" class="btn" type="button">লগইন করুন</button>
-        <button id="showSignupBtn" class="link-btn" type="button">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+        <button id="goSignupBtn" class="link-btn" type="button">নতুন অ্যাকাউন্ট তৈরি করুন</button>
       </div>
 
-      <div id="signupBox" class="hidden">
+      <div id="signupView" class="hidden">
         <h2>নতুন অ্যাকাউন্ট তৈরি করুন</h2>
         <div class="field">
           <label for="signupName">সদস্যের নাম</label>
-          <input id="signupName" type="text" placeholder="আপনার নাম লিখুন" />
+          <input id="signupName" type="text" placeholder="আপনার নাম" />
         </div>
         <div class="field">
           <label for="signupPhone">মোবাইল নম্বর</label>
           <input id="signupPhone" type="text" placeholder="017xxxxxxxx" />
         </div>
-        <button id="signupBtn" class="btn" type="button">অ্যাকাউন্ট তৈরি করুন</button>
-        <button id="showLoginBtn" class="link-btn" type="button">আগে থেকেই অ্যাকাউন্ট আছে? লগইন</button>
+        <button id="signupBtn" class="btn" type="button">অ্যাকাউন্টটি তৈরি করুন</button>
+        <button id="goLoginBtn" class="link-btn" type="button">আগে থেকেই অ্যাকাউন্ট আছে? লগইন</button>
       </div>
     </div>
 
-    <!-- Dashboard Section -->
+    <!-- App -->
     <div id="appSection" class="hidden">
       <div class="tabs">
-        <button id="tabMembers" class="tab-btn active" type="button">সদস্য তালিকা</button>
-        <button id="tabFunds" class="tab-btn" type="button">তহবিল / চাঁদা</button>
+        <button id="tabMembersBtn" class="tab-btn active" type="button">সদস্য তালিকা</button>
+        <button id="tabFundsBtn" class="tab-btn" type="button">তহবিল / চাঁদা</button>
         <button id="logoutBtn" class="tab-btn" type="button">লগআউট</button>
       </div>
 
-      <div id="membersTab" class="card">
+      <div id="membersPanel" class="card">
         <h3>সদস্য তালিকা</h3>
         <table>
           <thead>
-            <tr>
-              <th>নাম</th>
-              <th>মোবাইল</th>
-            </tr>
+            <tr><th>নাম</th><th>মোবাইল নম্বর</th></tr>
           </thead>
-          <tbody id="membersBody"></tbody>
+          <tbody id="membersTbody"></tbody>
         </table>
       </div>
 
-      <div id="fundsTab" class="card hidden">
-        <h3>তহবিল যোগ করুন</h3>
+      <div id="fundsPanel" class="card hidden">
+        <h3>তহবিল জমা দিন</h3>
         <div class="field">
           <label for="fundMonth">মাস</label>
           <input id="fundMonth" type="text" placeholder="যেমন: ডিসেম্বর ২০২৬" />
@@ -186,16 +167,12 @@
           <label for="fundAmount">পরিমাণ (টাকা)</label>
           <input id="fundAmount" type="number" placeholder="যেমন: 500" />
         </div>
-        <button id="addFundBtn" class="btn" type="button">তহবিল জমা দিন</button>
+        <button id="saveFundBtn" class="btn" type="button">তহবিল সংরক্ষণ করুন</button>
         <table>
           <thead>
-            <tr>
-              <th>সদস্য</th>
-              <th>মাস</th>
-              <th>পরিমাণ</th>
-            </tr>
+            <tr><th>সদস্য</th><th>মাস</th><th>পরিমাণ</th></tr>
           </thead>
-          <tbody id="fundsBody"></tbody>
+          <tbody id="fundsTbody"></tbody>
         </table>
       </div>
     </div>
@@ -204,59 +181,77 @@
   <script>
     const SUPABASE_URL = "https://lyfuxnewvpygqyfujotm.supabase.co";
     const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY_HERE";
+    const TABLES = {
+      members: "members",
+      subscriptions: "subscriptions"
+    };
 
-    const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    var sbClient = null;
 
-    const statusMsg = document.getElementById("statusMsg");
-    const authSection = document.getElementById("authSection");
-    const appSection = document.getElementById("appSection");
-    const loginBox = document.getElementById("loginBox");
-    const signupBox = document.getElementById("signupBox");
-    const membersTab = document.getElementById("membersTab");
-    const fundsTab = document.getElementById("fundsTab");
-    const tabMembers = document.getElementById("tabMembers");
-    const tabFunds = document.getElementById("tabFunds");
-
-    function setStatus(text) {
-      statusMsg.textContent = text;
-    }
-
-    function showSignup() {
-      loginBox.classList.add("hidden");
-      signupBox.classList.remove("hidden");
-    }
-
-    function showLogin() {
-      signupBox.classList.add("hidden");
-      loginBox.classList.remove("hidden");
-    }
-
-    function switchTab(which) {
-      if (which === "funds") {
-        membersTab.classList.add("hidden");
-        fundsTab.classList.remove("hidden");
-        tabMembers.classList.remove("active");
-        tabFunds.classList.add("active");
-        loadFunds();
-      } else {
-        fundsTab.classList.add("hidden");
-        membersTab.classList.remove("hidden");
-        tabFunds.classList.remove("active");
-        tabMembers.classList.add("active");
-        loadMembers();
+    function initSupabase() {
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        setStatus("Supabase SDK লোড হয়নি। ইন্টারনেট বা AdGuard/DNS ব্লক চেক করুন।");
+        return false;
       }
+      if (!SUPABASE_URL.startsWith("https://") || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY_HERE") {
+        setStatus("কোডে SUPABASE_ANON_KEY বসানো হয়নি। আসল anon key বসিয়ে সেভ করুন।");
+        return false;
+      }
+      sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      return true;
     }
 
-    function getCurrentUser() {
+    function setStatus(msg) {
+      const el = document.getElementById("statusBox");
+      if (el) el.textContent = msg;
+    }
+
+    function getUser() {
       try {
         return JSON.parse(localStorage.getItem("youth_club_user") || "null");
-      } catch {
+      } catch (e) {
         return null;
       }
     }
 
-    function renderSession() {
-      const user = getCurrentUser();
+    function setView(mode) {
+      const loginView = document.getElementById("loginView");
+      const signupView = document.getElementById("signupView");
+      if (mode === "signup") {
+        loginView.classList.add("hidden");
+        signupView.classList.remove("hidden");
+      } else {
+        signupView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      }
+    }
+
+    function switchPanel(panel) {
+      const membersPanel = document.getElementById("membersPanel");
+      const fundsPanel = document.getElementById("fundsPanel");
+      const tabMembersBtn = document.getElementById("tabMembersBtn");
+      const tabFundsBtn = document.getElementById("tabFundsBtn");
+
+      if (panel === "funds") {
+        membersPanel.classList.add("hidden");
+        fundsPanel.classList.remove("hidden");
+        tabMembersBtn.classList.remove("active");
+        tabFundsBtn.classList.add("active");
+        loadFunds();
+      } else {
+        fundsPanel.classList.add("hidden");
+        membersPanel.classList.remove("hidden");
+        tabFundsBtn.classList.remove("active");
+        tabMembersBtn.classList.add("active");
+        loadMembers();
+      }
+    }
+
+    function renderAuthState() {
+      const user = getUser();
+      const authSection = document.getElementById("authSection");
+      const appSection = document.getElementById("appSection");
+
       if (user) {
         authSection.classList.add("hidden");
         appSection.classList.remove("hidden");
@@ -270,6 +265,7 @@
     }
 
     async function handleSignup() {
+      if (!sbClient && !initSupabase()) return;
       const name = document.getElementById("signupName").value.trim();
       const phone = document.getElementById("signupPhone").value.trim();
       if (!name || !phone) {
@@ -279,7 +275,7 @@
 
       setStatus("অ্যাকাউন্ট তৈরি হচ্ছে...");
       const { data, error } = await sbClient
-        .from("members")
+        .from(TABLES.members)
         .insert([{ name, phone }])
         .select()
         .single();
@@ -289,11 +285,12 @@
         return;
       }
 
-      localStorage.setItem("youth_club_user", JSON.stringify(data));
-      renderSession();
+      localStorage.setItem("youth_club_user", JSON.stringify(data || { name, phone }));
+      renderAuthState();
     }
 
     async function handleLogin() {
+      if (!sbClient && !initSupabase()) return;
       const name = document.getElementById("loginName").value.trim();
       const phone = document.getElementById("loginPhone").value.trim();
       if (!phone) {
@@ -303,7 +300,7 @@
 
       setStatus("লগইন যাচাই হচ্ছে...");
       const { data, error } = await sbClient
-        .from("members")
+        .from(TABLES.members)
         .select("*")
         .eq("phone", phone)
         .maybeSingle();
@@ -312,23 +309,23 @@
         setStatus("লগইন এরর: " + error.message);
         return;
       }
-
       if (!data) {
         setStatus("এই নম্বরে কোনো অ্যাকাউন্ট পাওয়া যায়নি। নতুন অ্যাকাউন্ট তৈরি করুন।");
         return;
       }
 
       localStorage.setItem("youth_club_user", JSON.stringify({
-        name: name || data.name,
+        name: name || data.name || "সদস্য",
         phone: data.phone
       }));
-      renderSession();
+      renderAuthState();
     }
 
     async function loadMembers() {
-      const tbody = document.getElementById("membersBody");
+      if (!sbClient && !initSupabase()) return;
+      const tbody = document.getElementById("membersTbody");
       const { data, error } = await sbClient
-        .from("members")
+        .from(TABLES.members)
         .select("name, phone")
         .order("id", { ascending: false });
 
@@ -336,14 +333,14 @@
         tbody.innerHTML = "<tr><td colspan='2'>লোড করা যায়নি: " + error.message + "</td></tr>";
         return;
       }
-
       tbody.innerHTML = (data || [])
-        .map(m => "<tr><td>" + (m.name || "") + "</td><td>" + (m.phone || "") + "</td></tr>")
+        .map(r => "<tr><td>" + (r.name || "") + "</td><td>" + (r.phone || "") + "</td></tr>")
         .join("") || "<tr><td colspan='2'>কোনো সদস্য নেই</td></tr>";
     }
 
-    async function addFund() {
-      const user = getCurrentUser();
+    async function handleSaveFund() {
+      if (!sbClient && !initSupabase()) return;
+      const user = getUser();
       const month = document.getElementById("fundMonth").value.trim();
       const amount = Number(document.getElementById("fundAmount").value);
 
@@ -353,7 +350,7 @@
       }
 
       const { error } = await sbClient
-        .from("subscriptions")
+        .from(TABLES.subscriptions)
         .insert([{ name: user.name, month, amount }]);
 
       if (error) {
@@ -363,14 +360,15 @@
 
       document.getElementById("fundMonth").value = "";
       document.getElementById("fundAmount").value = "";
-      setStatus("তহবিল যোগ হয়েছে।");
+      setStatus("তহবিল সফলভাবে যোগ হয়েছে।");
       loadFunds();
     }
 
     async function loadFunds() {
-      const tbody = document.getElementById("fundsBody");
+      if (!sbClient && !initSupabase()) return;
+      const tbody = document.getElementById("fundsTbody");
       const { data, error } = await sbClient
-        .from("subscriptions")
+        .from(TABLES.subscriptions)
         .select("name, month, amount")
         .order("id", { ascending: false });
 
@@ -378,27 +376,29 @@
         tbody.innerHTML = "<tr><td colspan='3'>লোড করা যায়নি: " + error.message + "</td></tr>";
         return;
       }
-
       tbody.innerHTML = (data || [])
-        .map(f => "<tr><td>" + (f.name || "") + "</td><td>" + (f.month || "") + "</td><td>" + (f.amount || 0) + "</td></tr>")
+        .map(r => "<tr><td>" + (r.name || "") + "</td><td>" + (r.month || "") + "</td><td>" + (r.amount || 0) + "</td></tr>")
         .join("") || "<tr><td colspan='3'>কোনো তথ্য নেই</td></tr>";
     }
 
     function handleLogout() {
       localStorage.removeItem("youth_club_user");
-      renderSession();
+      renderAuthState();
     }
 
-    document.getElementById("showSignupBtn").addEventListener("click", showSignup);
-    document.getElementById("showLoginBtn").addEventListener("click", showLogin);
-    document.getElementById("signupBtn").addEventListener("click", handleSignup);
-    document.getElementById("loginBtn").addEventListener("click", handleLogin);
-    document.getElementById("tabMembers").addEventListener("click", () => switchTab("members"));
-    document.getElementById("tabFunds").addEventListener("click", () => switchTab("funds"));
-    document.getElementById("addFundBtn").addEventListener("click", addFund);
-    document.getElementById("logoutBtn").addEventListener("click", handleLogout);
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("goSignupBtn").addEventListener("click", () => setView("signup"));
+      document.getElementById("goLoginBtn").addEventListener("click", () => setView("login"));
+      document.getElementById("signupBtn").addEventListener("click", handleSignup);
+      document.getElementById("loginBtn").addEventListener("click", handleLogin);
+      document.getElementById("tabMembersBtn").addEventListener("click", () => switchPanel("members"));
+      document.getElementById("tabFundsBtn").addEventListener("click", () => switchPanel("funds"));
+      document.getElementById("saveFundBtn").addEventListener("click", handleSaveFund);
+      document.getElementById("logoutBtn").addEventListener("click", handleLogout);
 
-    renderSession();
+      initSupabase();
+      renderAuthState();
+    });
   </script>
 </body>
 </html>
