@@ -1,449 +1,404 @@
-<!DOCTYPE! html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>খ্রিস্ট জয়ন্তী যুব সংঘ</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; margin: 0; padding: 20px; color: #333; }
-        .container { max-width: 900px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        h1 { text-align: center; color: #1e3a8a; margin-bottom: 5px; }
-        .notice-bar { background-color: #fef3c7; border-left: 5px solid #f59e0b; padding: 12px; margin-bottom: 20px; border-radius: 5px; font-weight: bold; color: #92400e; text-align: center; }
-        .tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
-        .tab-btn { padding: 10px 16px; border: none; background: #e2e8f0; color: #334155; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.3s; }
-        .tab-btn.active { background: #1d4ed8; color: white; }
-        .section { display: none; }
-        .section.active { display: block; }
-        .card { background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 20px; }
-        .form-group { margin-bottom: 12px; }
-        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
-        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
-        .btn { width: 100%; padding: 12px; background: #1d4ed8; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
-        .btn:hover { background: #1e40af; }
-        .btn-pdf { background: #059669; width: auto; padding: 8px 16px; font-size: 14px; margin-bottom: 15px; }
-        .btn-danger { background: #dc2626; padding: 5px 10px; font-size: 13px; width: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
-        th { background-color: #1e3a8a; color: white; }
-        tr:nth-child(even) { background-color: #f1f5f9; }
-        .total-box { margin-top: 15px; font-size: 18px; font-weight: bold; text-align: right; color: #1e3a8a; }
-        .admin-only { display: none; }
-        .logout-btn { background: #475569; margin-top: 25px; }
-        .link-btn { background: none; border: none; color: #1d4ed8; text-decoration: underline; cursor: pointer; font-size: 15px; }
-        
-        @media print {
-            .tabs, .admin-only, .btn-pdf, .logout-btn, #login-screen { display: none !important; }
-            .container { box-shadow: none; padding: 0; }
-            .section { display: none !important; }
-            .section.active { display: block !important; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>খ্রিস্ট জয়ন্তী যুব সংঘ</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f7fb;
+      margin: 0;
+      padding: 20px;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+    h1, .sub {
+      text-align: center;
+      margin: 0 0 10px;
+    }
+    .sub {
+      color: #4b5563;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    .tab-btn.active {
+      background: #1d4ed8;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 6px;
+      background: #1d4ed8;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #1d4ed8;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 10px;
+      display: inline-block;
+    }
+    .hidden {
+      display: none;
+    }
+    .msg {
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: #f3f4f6;
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <h1>খ্রিস্ট জয়ন্তী যুব সংঘ</h1>
+    <p class="sub">বিজ্ঞপ্তি বোর্ড ও সদস্য পোর্টাল</p>
 
-<div class="container">
-    <h1>খ্রিস্ট জয়ন্তী যুব সংঘ</h1>
-    <div class="notice-bar" id="notice-display">বিজ্ঞপ্তি: লোড হচ্ছে...</div>
+    <div id="statusMsg" class="msg">প্রস্তুত হচ্ছে...</div>
 
-    <!-- লগইন ও রেজিস্ট্রেশন স্ক্রিন -->
-    <div id="login-screen">
-        <div class="card" id="login-box">
-            <h3 style="text-align:center;">সদস্য লগইন</h3>
-            <div class="form-group">
-                <label>সদস্যের নাম</label>
-                <input type="text" id="login-name" placeholder="আপনার নাম লিখুন">
-            </div>
-            <div class="form-group">
-                <label>মোবাইল নম্বর</label>
-                <input type="text" id="login-phone" placeholder="01XXXXXXXXX">
-            </div>
-            <button type="button" class="btn" onclick="handleLogin()">লগইন করুন</button>
-            <p style="text-align:center; margin-top:15px;">
-                <button type="button" class="link-btn" onclick="toggleAuth(true)">নতুন অ্যাকাউন্ট তৈরি করুন</button>
-            </p>
+    <!-- Auth Section -->
+    <div id="authSection" class="card">
+      <div id="loginBox">
+        <h2>সদস্য লগইন</h2>
+        <div class="field">
+          <label for="loginName">সদস্যের নাম</label>
+          <input id="loginName" type="text" placeholder="আপনার নাম লিখুন" />
         </div>
-
-        <div class="card" id="register-box" style="display:none;">
-            <h3 style="text-align:center;">নতুন অ্যাকাউন্ট তৈরি করুন</h3>
-            <div class="form-group">
-                <label>সদস্যের নাম</label>
-                <input type="text" id="reg-name" placeholder="পূর্ণ নাম লিখুন">
-            </div>
-            <div class="form-group">
-                <label>মোবাইল নম্বর</label>
-                <input type="text" id="reg-phone" placeholder="01XXXXXXXXX">
-            </div>
-            <div class="form-group">
-                <label>পদবি নির্বাচন করুন</label>
-                <select id="reg-role">
-                    <option value="সাধারণ সদস্য">সাধারণ সদস্য</option>
-                    <option value="কমিটি সদস্য">কমিটি সদস্য</option>
-                    <option value="সেক্রেটারি">সেক্রেটারি</option>
-                    <option value="সভাপতি">সভাপতি</option>
-                </select>
-            </div>
-            <button type="button" class="btn" onclick="handleRegister()">অ্যাকাউন্ট তৈরি করুন</button>
-            <p style="text-align:center; margin-top:15px;">
-                <button type="button" class="link-btn" onclick="toggleAuth(false)">লগইন পেজে ফিরে যান</button>
-            </p>
+        <div class="field">
+          <label for="loginPhone">মোবাইল নম্বর</label>
+          <input id="loginPhone" type="text" placeholder="017xxxxxxxx" />
         </div>
+        <button id="loginBtn" class="btn" type="button">লগইন করুন</button>
+        <button id="showSignupBtn" class="link-btn" type="button">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+      </div>
+
+      <div id="signupBox" class="hidden">
+        <h2>নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+        <div class="field">
+          <label for="signupName">সদস্যের নাম</label>
+          <input id="signupName" type="text" placeholder="আপনার নাম লিখুন" />
+        </div>
+        <div class="field">
+          <label for="signupPhone">মোবাইল নম্বর</label>
+          <input id="signupPhone" type="text" placeholder="017xxxxxxxx" />
+        </div>
+        <button id="signupBtn" class="btn" type="button">অ্যাকাউন্ট তৈরি করুন</button>
+        <button id="showLoginBtn" class="link-btn" type="button">আগে থেকেই অ্যাকাউন্ট আছে? লগইন</button>
+      </div>
     </div>
 
-    <!-- মূল ড্যাশবোর্ড -->
-    <div id="dashboard-screen" style="display:none;">
-        <div class="tabs">
-            <button type="button" class="tab-btn active" onclick="switchTab('members-tab', this)">সদস্য তালিকা</button>
-            <button type="button" class="tab-btn" onclick="switchTab('president-tab', this)">সভাপতি/সেক্রেটারি তহবিল</button>
-            <button type="button" class="tab-btn" onclick="switchTab('committee-tab', this)">কমিটি তহবিল</button>
-            <button type="button" class="tab-btn" onclick="switchTab('subscription-tab', this)">সভ্য চাঁদা</button>
-        </div>
+    <!-- Dashboard Section -->
+    <div id="appSection" class="hidden">
+      <div class="tabs">
+        <button id="tabMembers" class="tab-btn active" type="button">সদস্য তালিকা</button>
+        <button id="tabFunds" class="tab-btn" type="button">তহবিল / চাঁদা</button>
+        <button id="logoutBtn" class="tab-btn" type="button">লগআউট</button>
+      </div>
 
-        <!-- ১. সদস্য তালিকা ট্যাব -->
-        <div id="members-tab" class="section active">
-            <h3>সদস্য তালিকা (<span id="member-count">0</span>)</h3>
-            <div class="card admin-only">
-                <h4>নতুন সদস্য যোগ করুন</h4>
-                <div class="form-group"><input type="text" id="new-m-name" placeholder="সদস্যের নাম"></div>
-                <div class="form-group"><input type="text" id="new-m-role" placeholder="পদবি"></div>
-                <div class="form-group"><input type="text" id="new-m-phone" placeholder="মোবাইল নম্বর"></div>
-                <button type="button" class="btn" onclick="addMember()">সদস্য যোগ করুন</button>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>নাম</th>
-                        <th>পদবি</th>
-                        <th>মোবাইল নম্বর</th>
-                        <th class="admin-only">অপশন</th>
-                    </tr>
-                </thead>
-                <tbody id="members-list"></tbody>
-            </table>
-        </div>
+      <div id="membersTab" class="card">
+        <h3>সদস্য তালিকা</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>নাম</th>
+              <th>মোবাইল</th>
+            </tr>
+          </thead>
+          <tbody id="membersBody"></tbody>
+        </table>
+      </div>
 
-        <!-- ২. সভাপতি/সেক্রেটারি তহবিল ট্যাব -->
-        <div id="president-tab" class="section">
-            <h3>সভাপতি/সেক্রেটারি তহবিল</h3>
-            <button type="button" class="btn btn-pdf" onclick="window.print()">PDF ডাউনলোড করুন</button>
-            <div class="card admin-only">
-                <h4>তহবিলে লেনদেন যোগ করুন</h4>
-                <div class="form-group"><input type="text" id="pres-name" placeholder="নাম লিখুন"></div>
-                <div class="form-group"><input type="date" id="pres-date"></div>
-                <div class="form-group"><input type="number" id="pres-amount" placeholder="টাকার পরিমাণ"></div>
-                <button type="button" class="btn" onclick="addFund('president_fund', 'pres')">তথ্য যোগ করুন</button>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>নাম</th>
-                        <th>তারিখ</th>
-                        <th>টাকার পরিমাণ</th>
-                    </tr>
-                </thead>
-                <tbody id="president-list"></tbody>
-            </table>
-            <div class="total-box">মোট জমা: <span id="president-total">0</span> টাকা</div>
+      <div id="fundsTab" class="card hidden">
+        <h3>তহবিল যোগ করুন</h3>
+        <div class="field">
+          <label for="fundMonth">মাস</label>
+          <input id="fundMonth" type="text" placeholder="যেমন: ডিসেম্বর ২০২৬" />
         </div>
-
-        <!-- ৩. কমিটি তহবিল ট্যাব -->
-        <div id="committee-tab" class="section">
-            <h3>কমিটি তহবিল</h3>
-            <button type="button" class="btn btn-pdf" onclick="window.print()">PDF ডাউনলোড করুন</button>
-            <div class="card admin-only">
-                <h4>তহবিলে লেনদেন যোগ করুন</h4>
-                <div class="form-group"><input type="text" id="comm-name" placeholder="নাম লিখুন"></div>
-                <div class="form-group"><input type="date" id="comm-date"></div>
-                <div class="form-group"><input type="number" id="comm-amount" placeholder="টাকার পরিমাণ"></div>
-                <button type="button" class="btn" onclick="addFund('committee_fund', 'comm')">তথ্য যোগ করুন</button>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>নাম</th>
-                        <th>তারিখ</th>
-                        <th>টাকার পরিমাণ</th>
-                    </tr>
-                </thead>
-                <tbody id="committee-list"></tbody>
-            </table>
-            <div class="total-box">মোট জমা: <span id="committee-total">0</span> টাকা</div>
+        <div class="field">
+          <label for="fundAmount">পরিমাণ (টাকা)</label>
+          <input id="fundAmount" type="number" placeholder="যেমন: 500" />
         </div>
-
-        <!-- ৪. সভ্য চাঁদা ফান্ড ট্যাব -->
-        <div id="subscription-tab" class="section">
-            <h3>সভ্য চাঁদা ফান্ড</h3>
-            <button type="button" class="btn btn-pdf" onclick="window.print()">PDF ডাউনলোড করুন</button>
-            <div class="card admin-only">
-                <h4>চাঁদার তথ্য যোগ করুন</h4>
-                <div class="form-group"><input type="text" id="sub-name" placeholder="সদস্যের নাম"></div>
-                <div class="form-group">
-                    <select id="sub-month">
-                        <option value="">মাস নির্বাচন করুন</option>
-                        <option value="জানুয়ারি">জানুয়ারি</option>
-                        <option value="ফেব্রুয়ারি">ফেব্রুয়ারি</option>
-                        <option value="মার্চ">মার্চ</option>
-                        <option value="এপ্রিল">এপ্রিল</option>
-                        <option value="মে">মে</option>
-                        <option value="জুন">জুন</option>
-                        <option value="জুলাই">জুলাই</option>
-                        <option value="আগস্ট">আগস্ট</option>
-                        <option value="সেপ্টেম্বর">সেপ্টেম্বর</option>
-                        <option value="অক্টোবর">অক্টোবর</option>
-                        <option value="নভেম্বর">নভেম্বর</option>
-                        <option value="ডিসেম্বর">ডিসেম্বর</option>
-                    </select>
-                </div>
-                <div class="form-group"><input type="number" id="sub-amount" placeholder="টাকার পরিমাণ"></div>
-                <button type="button" class="btn" onclick="addSubscription()">চাঁদা জমা দিন</button>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>নাম</th>
-                        <th>মাস</th>
-                        <th>টাকার পরিমাণ</th>
-                    </tr>
-                </thead>
-                <tbody id="subscription-list"></tbody>
-            </table>
-            <div class="total-box">মোট চাঁদা আদায়: <span id="subscription-total">0</span> টাকা</div>
-        </div>
-
-        <!-- বিজ্ঞপ্তি আপডেট সেকশন -->
-        <div class="card admin-only" style="margin-top: 25px;">
-            <h4>বিজ্ঞপ্তি আপডেট (অ্যাডমিন)</h4>
-            <div class="form-group">
-                <textarea id="notice-input" rows="2" placeholder="নতুন বিজ্ঞপ্তি লিখুন..."></textarea>
-            </div>
-            <button type="button" class="btn" onclick="publishNotice()">বিজ্ঞপ্তি প্রকাশ করুন</button>
-        </div>
-
-        <button type="button" class="btn logout-btn" onclick="handleLogout()">লগআউট</button>
+        <button id="addFundBtn" class="btn" type="button">তহবিল জমা দিন</button>
+        <table>
+          <thead>
+            <tr>
+              <th>সদস্য</th>
+              <th>মাস</th>
+              <th>পরিমাণ</th>
+            </tr>
+          </thead>
+          <tbody id="fundsBody"></tbody>
+        </table>
+      </div>
     </div>
-</div>
+  </div>
 
-<script>
-    // ⚠️ নিচের দুটি লাইনে আপনার আসল Supabase URL এবং Anon Key বসান ⚠️
-    const SUPABASE_URL =https://ajrfuwzewvpgqpyufoetm.supabase.co
-    const SUPABASE_KEY = 'sb_publishable_MO-v1PRyeAWWkKbsn4NCbA_vXMdAF2o'
-    
-    // শুরুতেই sbClient ইনিশিয়ালাইজ করা হয়েছে যাতে কোনো ডুপ্লিকেট এরর না আসে
-    const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  <script>
+    const SUPABASE_URL = "https://lyfuxnewvpygqyfujotm.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY_HERE";
 
-    let currentUser = JSON.parse(localStorage.getItem('youth_club_user'));
+    const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    window.onload = async () => {
-        await loadNotice();
-        if (currentUser) {
-            showDashboard();
-        }
-    };
+    const statusMsg = document.getElementById("statusMsg");
+    const authSection = document.getElementById("authSection");
+    const appSection = document.getElementById("appSection");
+    const loginBox = document.getElementById("loginBox");
+    const signupBox = document.getElementById("signupBox");
+    const membersTab = document.getElementById("membersTab");
+    const fundsTab = document.getElementById("fundsTab");
+    const tabMembers = document.getElementById("tabMembers");
+    const tabFunds = document.getElementById("tabFunds");
 
-    function toggleAuth(showReg) {
-        document.getElementById('login-box').style.display = showReg ? 'none' : 'block';
-        document.getElementById('register-box').style.display = showReg ? 'block' : 'none';
+    function setStatus(text) {
+      statusMsg.textContent = text;
     }
 
-    async function handleRegister() {
-        const name = document.getElementById('reg-name').value.trim();
-        const phone = document.getElementById('reg-phone').value.trim();
-        const role = document.getElementById('reg-role').value;
+    function showSignup() {
+      loginBox.classList.add("hidden");
+      signupBox.classList.remove("hidden");
+    }
 
-        if (!name || !phone) return alert('নাম ও মোবাইল নম্বর দিন');
+    function showLogin() {
+      signupBox.classList.add("hidden");
+      loginBox.classList.remove("hidden");
+    }
 
-        const { data, error } = await sbClient.from('members').insert([{ name, phone, role }]).select();
-        if (error) return alert('সমস্যা হয়েছে: ' + error.message);
+    function switchTab(which) {
+      if (which === "funds") {
+        membersTab.classList.add("hidden");
+        fundsTab.classList.remove("hidden");
+        tabMembers.classList.remove("active");
+        tabFunds.classList.add("active");
+        loadFunds();
+      } else {
+        fundsTab.classList.add("hidden");
+        membersTab.classList.remove("hidden");
+        tabFunds.classList.remove("active");
+        tabMembers.classList.add("active");
+        loadMembers();
+      }
+    }
 
-        alert('অ্যাকাউন্ট তৈরি সফল হয়েছে! এখন লগইন করুন।');
-        toggleAuth(false);
+    function getCurrentUser() {
+      try {
+        return JSON.parse(localStorage.getItem("youth_club_user") || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function renderSession() {
+      const user = getCurrentUser();
+      if (user) {
+        authSection.classList.add("hidden");
+        appSection.classList.remove("hidden");
+        setStatus("লগইন আছেন: " + user.name + " (" + user.phone + ")");
+        loadMembers();
+      } else {
+        appSection.classList.add("hidden");
+        authSection.classList.remove("hidden");
+        setStatus("লগইন করুন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।");
+      }
+    }
+
+    async function handleSignup() {
+      const name = document.getElementById("signupName").value.trim();
+      const phone = document.getElementById("signupPhone").value.trim();
+      if (!name || !phone) {
+        setStatus("নাম এবং মোবাইল নম্বর দিন।");
+        return;
+      }
+
+      setStatus("অ্যাকাউন্ট তৈরি হচ্ছে...");
+      const { data, error } = await sbClient
+        .from("members")
+        .insert([{ name, phone }])
+        .select()
+        .single();
+
+      if (error) {
+        setStatus("অ্যাকাউন্ট তৈরিতে সমস্যা: " + error.message);
+        return;
+      }
+
+      localStorage.setItem("youth_club_user", JSON.stringify(data));
+      renderSession();
     }
 
     async function handleLogin() {
-        const name = document.getElementById('login-name').value.trim();
-        const phone = document.getElementById('login-phone').value.trim();
+      const name = document.getElementById("loginName").value.trim();
+      const phone = document.getElementById("loginPhone").value.trim();
+      if (!phone) {
+        setStatus("মোবাইল নম্বর দিন।");
+        return;
+      }
 
-        if (!name || !phone) return alert('নাম ও মোবাইল নম্বর দিন');
+      setStatus("লগইন যাচাই হচ্ছে...");
+      const { data, error } = await sbClient
+        .from("members")
+        .select("*")
+        .eq("phone", phone)
+        .maybeSingle();
 
-        const { data, error } = await sbClient.from('members').select('*').eq('name', name).eq('phone', phone);
-        if (error) return alert('ডাটাবেস এরর: ' + error.message);
-        if (!data || data.length === 0) return alert('নাম বা মোবাইল নম্বর মেলেনি!');
+      if (error) {
+        setStatus("লগইন এরর: " + error.message);
+        return;
+      }
 
-        currentUser = data[0];
-        localStorage.setItem('youth_club_user', JSON.stringify(currentUser));
-        showDashboard();
-    }
+      if (!data) {
+        setStatus("এই নম্বরে কোনো অ্যাকাউন্ট পাওয়া যায়নি। নতুন অ্যাকাউন্ট তৈরি করুন।");
+        return;
+      }
 
-    function handleLogout() {
-        localStorage.removeItem('youth_club_user');
-        location.reload();
-    }
-
-    function showDashboard() {
-        document.getElementById('login-screen').style.display = 'none';
-        document.getElementById('dashboard-screen').style.display = 'block';
-
-        if (currentUser.role === 'সভাপতি' || currentUser.role === 'সেক্রেটারি') {
-            document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'block');
-            document.querySelectorAll('th.admin-only, td.admin-only').forEach(el => el.style.display = 'table-cell');
-        }
-
-        loadAllData();
-    }
-
-    function switchTab(tabId, btn) {
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        btn.classList.add('active');
-    }
-
-    async function loadAllData() {
-        loadMembers();
-        loadFund('president_fund', 'president-list', 'president-total');
-        loadFund('committee_fund', 'committee-list', 'committee-total');
-        loadSubscriptions();
-    }
-
-    async function loadNotice() {
-        const { data, error } = await sbClient.from('notices').select('*').order('id', { ascending: false }).limit(1);
-        if (error) {
-            document.getElementById('notice-display').innerText = 'বিজ্ঞপ্তি: সংযোগ ত্রুটি (URL/Key চেক করুন)';
-            return;
-        }
-        if (data && data.length > 0) {
-            document.getElementById('notice-display').innerText = 'বিজ্ঞপ্তি: ' + data[0].content;
-        } else {
-            document.getElementById('notice-display').innerText = 'বিজ্ঞপ্তি: কোনো নোটিশ নেই।';
-        }
-    }
-
-    async function publishNotice() {
-        const content = document.getElementById('notice-input').value.trim();
-        if (!content) return alert('বিজ্ঞপ্তি লিখুন');
-
-        const { error } = await sbClient.from('notices').insert([{ content }]);
-        if (error) return alert('বিজ্ঞপ্তি প্রকাশ করা যায়নি: ' + error.message);
-
-        document.getElementById('notice-input').value = '';
-        alert('বিজ্ঞপ্তি প্রকাশিত হয়েছে!');
-        loadNotice();
+      localStorage.setItem("youth_club_user", JSON.stringify({
+        name: name || data.name,
+        phone: data.phone
+      }));
+      renderSession();
     }
 
     async function loadMembers() {
-        const { data } = await sbClient.from('members').select('*').order('id', { ascending: true });
-        if (!data) return;
+      const tbody = document.getElementById("membersBody");
+      const { data, error } = await sbClient
+        .from("members")
+        .select("name, phone")
+        .order("id", { ascending: false });
 
-        document.getElementById('member-count').innerText = data.length;
-        const isAdmin = currentUser.role === 'সভাপতি' || currentUser.role === 'সেক্রেটারি';
-        const tbody = document.getElementById('members-list');
-        tbody.innerHTML = '';
+      if (error) {
+        tbody.innerHTML = "<tr><td colspan='2'>লোড করা যায়নি: " + error.message + "</td></tr>";
+        return;
+      }
 
-        data.forEach(m => {
-            tbody.innerHTML += `
-                <tr>
-                    <td>${m.name}</td>
-                    <td>${m.role}</td>
-                    <td>${m.phone}</td>
-                    ${isAdmin ? `<td><button type="button" class="btn btn-danger" onclick="deleteMember(${m.id})">মুছুন</button></td>` : ''}
-                </tr>
-            `;
-        });
+      tbody.innerHTML = (data || [])
+        .map(m => "<tr><td>" + (m.name || "") + "</td><td>" + (m.phone || "") + "</td></tr>")
+        .join("") || "<tr><td colspan='2'>কোনো সদস্য নেই</td></tr>";
     }
 
-    async function addMember() {
-        const name = document.getElementById('new-m-name').value.trim();
-        const role = document.getElementById('new-m-role').value.trim();
-        const phone = document.getElementById('new-m-phone').value.trim();
-        if (!name || !role || !phone) return alert('সব তথ্য পূরণ করুন');
+    async function addFund() {
+      const user = getCurrentUser();
+      const month = document.getElementById("fundMonth").value.trim();
+      const amount = Number(document.getElementById("fundAmount").value);
 
-        await sbClient.from('members').insert([{ name, role, phone }]);
-        document.getElementById('new-m-name').value = '';
-        document.getElementById('new-m-role').value = '';
-        document.getElementById('new-m-phone').value = '';
-        loadMembers();
+      if (!user || !month || !amount) {
+        setStatus("মাস এবং পরিমাণ সঠিকভাবে দিন।");
+        return;
+      }
+
+      const { error } = await sbClient
+        .from("subscriptions")
+        .insert([{ name: user.name, month, amount }]);
+
+      if (error) {
+        setStatus("তহবিল যোগ হয়নি: " + error.message);
+        return;
+      }
+
+      document.getElementById("fundMonth").value = "";
+      document.getElementById("fundAmount").value = "";
+      setStatus("তহবিল যোগ হয়েছে।");
+      loadFunds();
     }
 
-    async function deleteMember(id) {
-        if (!confirm('সদস্যটি মুছে ফেলতে চান?')) return;
-        await sbClient.from('members').delete().eq('id', id);
-        loadMembers();
+    async function loadFunds() {
+      const tbody = document.getElementById("fundsBody");
+      const { data, error } = await sbClient
+        .from("subscriptions")
+        .select("name, month, amount")
+        .order("id", { ascending: false });
+
+      if (error) {
+        tbody.innerHTML = "<tr><td colspan='3'>লোড করা যায়নি: " + error.message + "</td></tr>";
+        return;
+      }
+
+      tbody.innerHTML = (data || [])
+        .map(f => "<tr><td>" + (f.name || "") + "</td><td>" + (f.month || "") + "</td><td>" + (f.amount || 0) + "</td></tr>")
+        .join("") || "<tr><td colspan='3'>কোনো তথ্য নেই</td></tr>";
     }
 
-    async function loadFund(tableName, listId, totalId) {
-        const { data } = await sbClient.from(tableName).select('*').order('id', { ascending: false });
-        if (!data) return;
-
-        let total = 0;
-        const tbody = document.getElementById(listId);
-        tbody.innerHTML = '';
-
-        data.forEach(item => {
-            total += Number(item.amount);
-            tbody.innerHTML += `
-                <tr>
-                    <td>${item.name}</td>
-                    <td>${item.date}</td>
-                    <td>${item.amount} ৳</td>
-                </tr>
-            `;
-        });
-        document.getElementById(totalId).innerText = total;
+    function handleLogout() {
+      localStorage.removeItem("youth_club_user");
+      renderSession();
     }
 
-    async function addFund(tableName, prefix) {
-        const name = document.getElementById(`${prefix}-name`).value.trim();
-        const date = document.getElementById(`${prefix}-date`).value;
-        const amount = document.getElementById(`${prefix}-amount`).value;
+    document.getElementById("showSignupBtn").addEventListener("click", showSignup);
+    document.getElementById("showLoginBtn").addEventListener("click", showLogin);
+    document.getElementById("signupBtn").addEventListener("click", handleSignup);
+    document.getElementById("loginBtn").addEventListener("click", handleLogin);
+    document.getElementById("tabMembers").addEventListener("click", () => switchTab("members"));
+    document.getElementById("tabFunds").addEventListener("click", () => switchTab("funds"));
+    document.getElementById("addFundBtn").addEventListener("click", addFund);
+    document.getElementById("logoutBtn").addEventListener("click", handleLogout);
 
-        if (!name || !date || !amount) return alert('নাম, তারিখ ও টাকার পরিমাণ দিন');
-
-        const { error } = await sbClient.from(tableName).insert([{ name, date, amount: Number(amount) }]);
-        if (error) return alert('তথ্য যোগ করা যায়নি: ' + error.message);
-
-        document.getElementById(`${prefix}-name`).value = '';
-        document.getElementById(`${prefix}-date`).value = '';
-        document.getElementById(`${prefix}-amount`).value = '';
-        loadAllData();
-    }
-
-    async function loadSubscriptions() {
-        const { data } = await sbClient.from('subscriptions').select('*').order('id', { ascending: false });
-        if (!data) return;
-
-        let total = 0;
-        const tbody = document.getElementById('subscription-list');
-        tbody.innerHTML = '';
-
-        data.forEach(item => {
-            total += Number(item.amount);
-            tbody.innerHTML += `
-                <tr>
-                    <td>${item.name}</td>
-                    <td>${item.month}</td>
-                    <td>${item.amount} ৳</td>
-                </tr>
-            `;
-        });
-        document.getElementById('subscription-total').innerText = total;
-    }
-
-    async function addSubscription() {
-        const name = document.getElementById('sub-name').value.trim();
-        const month = document.getElementById('sub-month').value;
-        const amount = document.getElementById('sub-amount').value;
-
-        if (!name || !month || !amount) return alert('নাম, মাস ও টাকার পরিমাণ দিন');
-
-        const { error } = await sbClient.from('subscriptions').insert([{ name, month, amount: Number(amount) }]);
-        if (error) return alert('চাঁদা যোগ করা যায়নি: ' + error.message);
-
-        document.getElementById('sub-name').value = '';
-        document.getElementById('sub-month').value = '';
-        document.getElementById('sub-amount').value = '';
-        loadSubscriptions();
-    }
-</script>
-
+    renderSession();
+  </script>
 </body>
 </html>
