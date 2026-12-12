@@ -225,10 +225,10 @@
 
 <script>
     // ⚠️ নিচের দুটি লাইনে আপনার আসল Supabase URL এবং Anon Key বসান ⚠️
-    const SUPABASE_URL = 'আপনার_SUPABASE_URL_এখানে_বসান';
-    const SUPABASE_KEY = 'আপনার_SUPABASE_ANON_KEY_এখানে_বসান';
+    const SUPABASE_URL =https://ajrfuwzewvpgqpyufoetm.supabase.co
+    const SUPABASE_KEY = 'sb_publishable_MO-v1PRyeAWWkKbsn4NCbA_vXMdAF2o'
     
-    // 'supabase' নামের বদলে 'sbClient' ব্যবহার করা হয়েছে যাতে ডুপ্লিকেট এরর না আসে
+    // শুরুতেই sbClient ইনিশিয়ালাইজ করা হয়েছে যাতে কোনো ডুপ্লিকেট এরর না আসে
     const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let currentUser = JSON.parse(localStorage.getItem('youth_club_user'));
